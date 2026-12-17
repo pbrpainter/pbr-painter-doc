@@ -177,9 +177,9 @@
 <iframe width="560" height="315" src="https://www.youtube.com/embed/M9lVxz35EXs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </p>
 
-<p>Multipainting was added in PBR Painter 3, and it's a real highlight of the addon, because it's something you simply can't do in Blender on its own. Multipainting lets you projection paint multiple channels at the same time. This means you can paint decals that have multiple channels (color, roughness, normal etc.), or paint over the seams in your UV mapped PBR textures.</p>
+<p>Multipainting was added in PBR Painter 3, and it's a real highlight of the addon, because it's something you simply can't do in Blender on its own. Multipainting lets you paint multiple channels at the same time, by projecting a PBR material onto your model. This means you can paint decals that have multiple channels (color, roughness, normal etc.), or paint over the seams in your UV mapped PBR textures.</p>
 <h2 id="multipaint-layers">Multipaint Layers</h2>
-<p>Multipainting is done with a <strong>Multipaint</strong> layer, which you choose as the <em>Layer Type</em> when adding a layer (see <a href="layer_types.html">Layer Types</a>). Multipainting is only possible on a multipaint layer, and multipainting is the only thing a multipaint layer does, so whenever you want to multipaint, you add a multipaint layer.</p>
+<p>Multipainting is done with a <strong>Multipaint</strong> layer, which you choose as the <em>Layer Type</em> when adding a layer (see <a href="layer_types.html">Layer Types</a>). Whenever you want to multipaint, add a new multipaint layer.</p>
 <p>The layer shows the multipaint keybinding at the top of its settings: <strong>Ctrl + Shift + Left Click</strong>, used in texture paint mode.</p>
 <h3 id="how-a-multipaint-layer-works">How a multipaint layer works</h3>
 <p>When you turn on a channel on a multipaint layer, it is set to <em>Image Texture</em>, and it has two images:</p>
@@ -197,6 +197,7 @@
 <li>Select all of the images of the PBR material you want to paint, and click <em>Import</em>.</li>
 </ol>
 <p>PBR Painter then turns on the right channels, creates an empty target image for each one, loads each texture as its brush image and sets up the brush ready to paint.</p>
+<p>As with any image texture, if a target image was imported from a file, PBR Painter shows the paint warning before you paint on it, so you don't overwrite the original file (see <a href="channel_types.html#painting-on-images">here</a>).</p>
 <h2 id="painting">Painting</h2>
 <p>The brush texture is set to <em>Stencil</em> mapping by default, so line it up on your model where you want to paint (you can change the mapping to something else, such as <em>Random</em>, if you'd prefer). Then hold <strong>Ctrl + Shift</strong> and <strong>Left Click</strong> to paint.</p>
 <p>While you are painting, only one channel is painted. When you let go of the mouse, PBR Painter goes back and paints all of the other channels in the same place. This keeps painting smooth within the limitations of Blender's texture painting, by doing the extra work after the stroke rather than during it. You can check the result by switching the <em>View Mode</em> to a single channel (in <em>More Tools</em>, see <a href="addon_UI.html#more-tools">here</a>), where you'll see the roughness, normals and so on painted in the same spot.</p>
@@ -204,7 +205,7 @@
 <p>The <em>Primary channel</em> dropdown chooses which channel is painted first, while you're painting. It's set to Base Color by default, but you can change it, for example to Normal if you want to see the normals as you paint.</p>
 <h3 id="erasing-blurring-and-smearing">Erasing, blurring and smearing</h3>
 <p>To remove painted areas, use <strong>Erase Alpha</strong> in the brush settings and paint with Ctrl + Shift + Left Click as before. PBR Painter turns off the brush texture while erasing, as you don't normally need it, and turns it back on when you return to painting. You can also blur, soften and smear in the same way, and every channel is affected at once.</p>
-<p>Note that there may be a very slight delay (a fraction of a second) at the start of each stroke. For now, it helps to hold the brush still for a split second at the start of each stroke, then move smoothly after that.</p>
+<p>Note that there may be a very slight delay (a fraction of a second) at the start of each stroke. It helps to hold the brush still for a split second at the start of each stroke, then move smoothly after that.</p>
 <h2 id="painting-decals">Painting Decals</h2>
 <p>Many decals come with an opacity image, alongside their other channels. If you include it when using Multi Import, PBR Painter recognises it (using the <em>Opacity</em> texture tags in the <a href="preferences.html#texture-tags">addon preferences</a>) and adds it as a mask that is also part of the multipainting. The mask becomes the primary channel, so as you paint, the view switches to the mask, and when you let go the other channels are applied wherever the mask was painted. Use the channels' <em>Multiplier</em> settings to fine-tune the result.</p>
 <p>As with any layer, tick <strong>Layer Bump</strong> on the normal channel to bump the painted areas out of the surface, which often suits decals.</p>

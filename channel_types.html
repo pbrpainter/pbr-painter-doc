@@ -213,7 +213,7 @@
 <h3 id="mapping">Mapping</h3>
 <p>The mapping is set for the whole layer, so all of a layer's image textures (and procedurals) stay lined up. By default this is <em>UV</em>, but you can change it to <em>Box</em> mapping, which projects the image onto your model from different directions. <em>Seam blend</em> blends these projections together. All of the mapping options are explained <a href="layering_intro.html#mapping">here.</a></p>
 <h3 id="multi-import">Multi Import</h3>
-<p>Setting up each channel one at a time can be slow, especially if you have a large library of PBR textures. Instead, click <strong>Multi Import</strong> (next to the layer list) and select all of the images for a material at once. PBR Painter will turn on the right channels, set them to Image Texture and assign each image based on its filename. For example, <em>wood_basecolor.png</em> goes into Base Color, <em>wood_roughness.png</em> into Roughness and <em>wood_normal.png</em> into Normal. It will also pick up ambient occlusion and height images.</p>
+<p>Setting up each channel one at a time can be slow, especially if you have a large library of PBR textures. Instead, click <strong>Multi Import</strong> (below the layer list) and select all of the images for a material at once. PBR Painter will turn on the right channels, set them to Image Texture and assign each image based on its filename. For example, <em>wood_basecolor.png</em> goes into Base Color, <em>wood_roughness.png</em> into Roughness and <em>wood_normal.png</em> into Normal. It will also pick up ambient occlusion and height images.</p>
 <p>A few things to note:</p>
 <ul>
 <li>The names that PBR Painter looks for (e.g. <em>albedo</em>, <em>diffuse</em> or <em>base_color</em>) are called <em>texture tags</em>, and you can add your own in the <a href="preferences.html#texture-tags">addon preferences.</a></li>
@@ -221,7 +221,7 @@
 <li>A <em>bump</em> image is imported into Normal with <em>Bump map</em> ticked.</li>
 <li>Height images can look extreme at first, so you may need to reduce the displacement scale, or not use the height image at all.</li>
 </ul>
-<p>If your PBR material also comes with an opacity (or alpha) image, you can add it as an <em>Image Texture</em> mask and tick <em>Link to PBR texture mapping</em>, so the mask stays lined up with the layer's textures (see <a href="layer_masks.html">Masks</a>).</p>
+<p>If your PBR material also comes with an opacity (or alpha) image, include it too. PBR Painter adds it as an <em>Image Texture</em> mask, with <em>Link to PBR texture mapping</em> ticked, so the mask stays lined up with the layer's textures (see <a href="layer_masks.html#image-texture-masks">Masks</a>).</p>
 <h2 id="procedural">Procedural</h2>
 <p>Uses a procedural texture for the channel. You can choose the procedural type (<em>Noise</em>, <em>Voronoi</em>, <em>Wave</em> or <em>Brick</em>) and change all of its settings, and optionally use a color ramp.</p>
 <h2 id="link-to-masks">Link to Masks</h2>
