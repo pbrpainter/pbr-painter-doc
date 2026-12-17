@@ -60,7 +60,11 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                <li class="toctree-l1"><a class="reference internal" href="layer_types.html">Layer Types</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="folders.html">Folders</a>
                 </li>
               </ul>
               <ul>
@@ -68,17 +72,49 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="texture_painting.html">Texture Painting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="multipainting.html">Multipainting</a>
                 </li>
               </ul>
               <ul class="current">
                 <li class="toctree-l1 current"><a class="reference internal current" href="#">ID Maps</a>
     <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#turning-on-an-id-map">Turning On an ID Map</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#creating-a-vertex-color-id-map">Creating a Vertex Color ID Map</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#assigning-layers-to-colours">Assigning Layers to Colours</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#baking-to-an-image">Baking to an Image</a>
+    </li>
     </ul>
                 </li>
               </ul>
               <ul>
+                <li class="toctree-l1"><a class="reference internal" href="udims.html">UDIMs</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="importing.html">Importing Materials, Layers and Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                </li>
+              </ul>
+              <ul>
                 <li class="toctree-l1"><a class="reference internal" href="baking.html">Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="advanced_baking.html">Advanced Baking</a>
                 </li>
               </ul>
               <ul>
@@ -121,16 +157,41 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="id-maps">ID Maps</h1>
-<p>ID Maps provide a valuable way to segment your model using colours. Essentially, an ID Map assigns different colours to different parts of
-your model, which is then used to mask your layers in different ways.</p>
-<p>The video below explains ID Maps more generally and provides a step-by-step tutorial showing how to use them in PBR Painter.</p>
+<p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/39l3kyHkeJ0?si=Ft6zynSxSYi05mhA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</p>
+
+<p>ID Maps provide a valuable way to segment your model using colours. Essentially, an ID Map assigns different colours to different parts of
+your model, which is then used to mask your layers in different ways. For example, you could give the eyes of a character one colour and the head another, then assign layers or <a href="folders.html">folders</a> to each part, without needing any masks.</p>
+<h2 id="turning-on-an-id-map">Turning On an ID Map</h2>
+<p>ID maps are set up per layer (or folder). Select a layer and switch on the <strong>Layer ID Map</strong> panel in the sidebar. There are two ways to make an ID map:</p>
+<ul>
+<li><strong>Vertex Color:</strong> Colours are assigned to the faces of your mesh using a colour attribute. This is usually the easiest place to start.</li>
+<li><strong>Image Texture:</strong> Colours come from an image. You can import an existing ID map image, or bake your vertex colours to one (see below). You can also change the image's <em>Color Space</em>.</li>
+</ul>
+<p>The preview button shows your current ID map in the viewport, which you'll want on while setting things up.</p>
+<h2 id="creating-a-vertex-color-id-map">Creating a Vertex Color ID Map</h2>
+<p>If the object has no vertex colours yet, click <strong>Create new</strong> to add them. You then need to give each part of your model its own colour. You can hand paint them, but it's usually easier in edit mode:</p>
+<ol>
+<li>Press <em>Tab</em> to go to edit mode, and <em>3</em> for face select mode.</li>
+<li>Select the faces of one part (pressing <em>L</em> over a part selects all of its linked faces).</li>
+<li>Choose a <em>Paint Color</em> and click <strong>Fill Selected Faces</strong>.</li>
+<li>Repeat for every other part, with a different colour each time.</li>
+</ol>
+<p>You only need to do this once per model.</p>
+<h2 id="assigning-layers-to-colours">Assigning Layers to Colours</h2>
+<p>With the ID map previewing, click the colour under the layer's ID map settings, take the eyedropper and click the part of the model you want the layer to apply to. Turn off the preview, and the layer will now only appear on that part of the model.</p>
+<p>To assign the layer to more than one part, click <strong>Add ID color</strong> and pick another colour. Use the bin icon next to a colour to remove it.</p>
+<p>Each colour has a <em>Color Tolerance</em>, which lets it pick up similar colours too. Generally you won't need to change this, as you'll have set the colours exactly, and if you set it too high it will pick up every colour in your ID map.</p>
+<p>The ID map is shared by the whole material, so any other layer (or folder) that you turn an ID map on for uses the same map. All you need to do is pick its colour. Assigning a folder to a colour is particularly powerful, as every layer in the folder is then limited to that part of the model.</p>
+<h2 id="baking-to-an-image">Baking to an Image</h2>
+<p>Once you are happy with a vertex colour ID map, you can click <strong>Bake to image texture</strong> to bake it to an image. Choose the resolution and UV map and click <em>OK</em>. The ID map switches to the new image, and gives exactly the same result. You can then save the image to reuse in other materials or projects.</p>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="asset_browser.html" class="btn btn-neutral float-left" title="Using the Asset Browser"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="baking.html" class="btn btn-neutral float-right" title="Baking">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="multipainting.html" class="btn btn-neutral float-left" title="Multipainting"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="udims.html" class="btn btn-neutral float-right" title="UDIMs">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -153,10 +214,10 @@ your model, which is then used to mask your layers in different ways.</p>
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
-      <span><a href="asset_browser.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="multipainting.html" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="baking.html" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="udims.html" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>

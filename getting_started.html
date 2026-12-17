@@ -46,7 +46,11 @@
               <ul class="current">
                 <li class="toctree-l1 current"><a class="reference internal current" href="#">Getting Started</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#installation-and-loading-the-pbr-painter-workspace">Installation and Loading the PBR Painter Workspace</a>
+    <li class="toctree-l2"><a class="reference internal" href="#installation">Installation</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#loading-the-pbr-painter-workspace">Loading the PBR Painter Workspace</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#setting-up-a-material">Setting Up a Material</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#updating-to-new-versions">Updating to New Versions</a>
     </li>
@@ -66,7 +70,11 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                <li class="toctree-l1"><a class="reference internal" href="layer_types.html">Layer Types</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="folders.html">Folders</a>
                 </li>
               </ul>
               <ul>
@@ -74,7 +82,15 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="texture_painting.html">Texture Painting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="multipainting.html">Multipainting</a>
                 </li>
               </ul>
               <ul>
@@ -82,7 +98,23 @@
                 </li>
               </ul>
               <ul>
+                <li class="toctree-l1"><a class="reference internal" href="udims.html">UDIMs</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="importing.html">Importing Materials, Layers and Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                </li>
+              </ul>
+              <ul>
                 <li class="toctree-l1"><a class="reference internal" href="baking.html">Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="advanced_baking.html">Advanced Baking</a>
                 </li>
               </ul>
               <ul>
@@ -125,22 +157,49 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="getting-started">Getting Started</h1>
-<h2 id="installation-and-loading-the-pbr-painter-workspace">Installation and Loading the PBR Painter Workspace</h2>
-<p>When you purchase PBR Painter, you will have access to a .zip file that contains the entire addon package.</p>
+<p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/ntdlvndv1tE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</p>
+
+<p>This page covers everything you need to do before you start texturing: installing the addon, loading the PBR Painter workspace and setting up your first material.</p>
+<h2 id="installation">Installation</h2>
+<p>When you purchase PBR Painter, you will have access to two .zip files that contain the entire addon package. Save them somewhere you can find them later. You don't need to unzip them.</p>
 <hr />
-<p><strong>IMPORTANT:</strong> If you are using Blender 4.2+, it is best to install the addon using <strong>pbrpainter-3.2.0.zip.</strong></p>
-<p>For earlier versions of Blender, you will need to use <strong>__legacy__pbrpainter-3.2.0.zip,</strong> otherwise it will not install.</p>
+<p><strong>IMPORTANT:</strong> If you are using Blender 4.2+, install the addon using <strong>pbrpainter-X.X.X.zip</strong> (where X.X.X is the version number).</p>
+<p>For earlier versions of Blender (2.93 to 4.1), you will need to use <strong>__legacy__pbrpainter-X.X.X.zip,</strong> otherwise it will not install.</p>
 <hr />
 <p>Once downloaded, open Blender, then go to Edit -&gt; Preferences -&gt; Add-ons.</p>
-<p>For Blender 4.2+, click the dropdown arrow in the top-right corner, then select <em>Install from Disk</em>:</p>
+<p>For Blender 4.2+, click the dropdown arrow in the top-right corner, then select <em>Install from Disk</em>. You can also simply drag the .zip file into Blender. Note that Blender will show that PBR Painter asks for network access. This is only used by the <em>Check for updates</em> button in the addon preferences.</p>
 <p>For earlier versions of Blender, click the <em>Install</em> button directly:
 <img alt="Screenshot" src="img/installation.gif" /></p>
+<p>Navigate to the .zip file, select it and install it. If the addon isn't enabled automatically, tick the checkbox next to PBR Painter to enable it.</p>
+<h2 id="loading-the-pbr-painter-workspace">Loading the PBR Painter Workspace</h2>
+<p>PBR Painter is designed to be used within its own dedicated workspace. The first time you install the addon, open the PBR Painter addon preferences (expand PBR Painter in the add-ons list) and click <strong>Load PBR Painter workspace</strong>. You will now see a <em>PBR Painter</em> tab along the top of the Blender window, alongside the other workspaces (Layout, Modeling, Shading etc.). This is the main UI that you will use while working with PBR Painter, and it is explained in detail <a href="addon_UI.html">here.</a></p>
+<p>Note that loading the workspace only adds it to the current file. To have the workspace available every time you open Blender, you need to save a new startup file, using File -&gt; Defaults -&gt; Save Startup File. Remember that whatever is in the current file will become your default startup file, so make sure everything else is exactly as you'd like it before saving. Once saved, File -&gt; New will open with the PBR Painter workspace already loaded.</p>
+<p>If the addon detects that you are using a workspace from an older version of PBR Painter, it will let you know in the addon preferences, and you can click <strong>Update PBR Painter workspace</strong> to load the latest one.</p>
+<p>There are two preferences worth knowing about straight away:</p>
+<ul>
+<li><strong>Show UI in sidebar:</strong> Off by default. This shows the <em>entire</em> PBR Painter UI within the sidebar/N-panel, which is useful if you want to use the addon outside of the PBR Painter workspace.</li>
+<li><strong>Hide PBR Painter UI in other workspaces:</strong> On by default. This hides the PBR Painter UI from the Properties -&gt; Tools panel in every workspace other than the PBR Painter workspace.</li>
+</ul>
+<p>All other preferences are explained <a href="preferences.html">here.</a></p>
+<h2 id="setting-up-a-material">Setting Up a Material</h2>
+<p>Every PBR Painter material starts in the same way. Select your object, give it a material (or select an existing one), then click <strong>Setup material for PBR Painter</strong> in the PBR Painter panel. You will be given a few options before the material is set up:</p>
+<ul>
+<li><strong>Set Fake User:</strong> Sets a fake user on the material, the general Blender concept of keeping a material saved even when it isn't assigned to any object. This is recommended to avoid losing your work.</li>
+<li><strong>Backup Material:</strong> If your material already has nodes set up, this saves a copy of it before PBR Painter makes any changes.</li>
+<li><strong>Use Custom Background:</strong> Uses your existing material as the <em>background</em>, which acts as the bottom layer that you then build upon within PBR Painter. If this is off, a Principled BSDF is used as the background.</li>
+</ul>
+<p>Click <em>OK</em> and the material is ready for you to add layers. Nothing will appear to have changed yet, as there are no layers, but the background is now linked to the PBR Painter UI. This means you can adjust the background's color, roughness and all other settings directly from PBR Painter, without needing to open the shader editor at all.</p>
+<p>Note that if the material doesn't use nodes, PBR Painter will turn on <em>Use Nodes</em> for you when setting it up.</p>
 <h2 id="updating-to-new-versions">Updating to New Versions</h2>
 <p>For Blender 4.2+, simply install the new version once downloaded, in the normal way (as above).</p>
 <p>For earlier Blender versions, if you already have an old version of PBR Painter installed and wish to update to a new version, please follow the following steps:</p>
 <p><li> 1. Completely uninstall the old version from Blender. </li>
 <li> 2. Install the new version as per normal. </li>
 <li> 3. Close and restart Blender to ensure any cached files are cleared. </li></p>
+
+<p>Your addon preferences are kept when you update, so you won't need to set them up again. Materials made with PBR Painter 1 or 2 will show an <strong>Update material</strong> button when you select them. Clicking this converts the material to work with the new version.</p>
               
             </div>
           </div><footer>

@@ -52,6 +52,8 @@
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#general">General</a>
         <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#loading-the-workspace">Loading the Workspace</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#check-for-updates">Check for Updates</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#assets-directory">Assets Directory</a>
@@ -61,6 +63,8 @@
     <li class="toctree-l3"><a class="reference internal" href="#image-saving-preferences">Image saving preferences</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#texture-tags">Texture tags</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#pie-menu">Pie menu</a>
     </li>
         </ul>
     </li>
@@ -76,7 +80,11 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                <li class="toctree-l1"><a class="reference internal" href="layer_types.html">Layer Types</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="folders.html">Folders</a>
                 </li>
               </ul>
               <ul>
@@ -84,7 +92,15 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="texture_painting.html">Texture Painting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="multipainting.html">Multipainting</a>
                 </li>
               </ul>
               <ul>
@@ -92,7 +108,23 @@
                 </li>
               </ul>
               <ul>
+                <li class="toctree-l1"><a class="reference internal" href="udims.html">UDIMs</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="importing.html">Importing Materials, Layers and Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                </li>
+              </ul>
+              <ul>
                 <li class="toctree-l1"><a class="reference internal" href="baking.html">Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="advanced_baking.html">Advanced Baking</a>
                 </li>
               </ul>
               <ul>
@@ -139,10 +171,12 @@
 <iframe width="560" height="315" src="https://www.youtube.com/embed/H_rOdtkc1Yo?si=Ulj7oOo2bJ6C9rjq" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </p>
 
-<p>The addon preferences contain all of the global PBR Painter preferences and settings that are applied across your projects/files. </p>
+<p>The addon preferences contain all of the global PBR Painter preferences and settings that are applied across your projects/files. These are saved in your Blender config folder, so they are kept when you update or reinstall the addon.</p>
 <h2 id="general">General</h2>
+<h3 id="loading-the-workspace">Loading the Workspace</h3>
+<p>The first time you install PBR Painter, the preferences show a <strong>Load PBR Painter workspace</strong> button. If you are using a workspace from an older version, you will instead see <em>You are using an outdated workspace!</em> and an <strong>Update PBR Painter workspace</strong> button. Remember to save your startup file afterwards (see <a href="getting_started.html#loading-the-pbr-painter-workspace">Getting Started</a>).</p>
 <h3 id="check-for-updates">Check for Updates</h3>
-<p>This button does a quick check to see if you're using the latest version of PBR Painter. Note that it requires an internet connection. If a later version is found, you'll be provided with links to your marketplace of choice (Superhive (formely Blender Market), Flipped Normals or Gumroad).</p>
+<p>This button does a quick check to see if you're using the latest version of PBR Painter. Note that it requires an internet connection, and in Blender 4.2+ it also requires <em>Allow Online Access</em> to be switched on in Blender's preferences (Preferences -&gt; System -&gt; Network). If a later version is found, you'll be provided with links to your marketplace of choice (Superhive (formerly Blender Market) or Gumroad).</p>
 <h3 id="assets-directory">Assets Directory</h3>
 <p>If you are using Blender 3+, it is recommended that you choose an asset directory, within the addon preferences. This will create a new filepath to tell Blender where your PBR Painter assets will be stored. Note that a more detailed guide to using the asset browser with PBR Painter is provided <a href="asset_browser.html">here.</a></p>
 <h3 id="general-preferences">General preferences</h3>
@@ -155,7 +189,7 @@
 <p><strong>Hide PBR Painter UI in other workspaces:</strong> This option, on by default, hides the PBR Painter UI from the Properties -&gt; Tools panel within all workspaces other than the dedicated PBR Painter workspace. Note this is independent from the Show UI in sidebar option.</p>
 </li>
 <li>
-<p><strong>Auto-refreh materials:</strong> This dropdown controls how materials are auto-refreshed after any updates. This is intended to reduce constant updating which can be computationally heavy, especially when using Eevee. There are three possible options:</p>
+<p><strong>Auto-refresh materials:</strong> This dropdown controls how materials are auto-refreshed after any updates. This is intended to reduce constant updating which can be computationally heavy, especially when using Eevee. There are three possible options:</p>
 <ul>
 <li><em>Cycles only (default):</em> Only auto-refreshes in Cycles, reducing computational load in Eevee.</li>
 <li><em>Never:</em> Never auto-refresh, meaning that you will need to actively refresh the material after any updates, regardless of render engine. Note that this can be switched on/off for each specific material.</li>
@@ -170,12 +204,15 @@
 <li><em>Use relative paths:</em> Controls whether to use relative (versus absolute) paths for images within PBR Painter materials.</li>
 <li><em>Save Method:</em> Controls how images are saved, either <strong>Pack</strong> or <strong>Save Externally</strong>. If saving externally by default you will be given additional preferences:<ul>
 <li><em>Directory type:</em> Controls whether to use a subdirectory of the current blend file, or an absolute directory. If subdirectory is used, you will also be asked to specify the subdirectory name (<em>PBRPainterImages</em> by default).</li>
-<li><em>Format, Color, Color Depth &amp; Compression:</em> Format and color settings to use for saved images.</li>
+<li><em>Organize by blend file:</em> If on (default), images are saved into a further folder named after the blend file, e.g. <em>PBRPainterImages/my_scene/</em>. This keeps the images from different blend files separate when they share the same directory.</li>
+<li><em>Format, Color, Color Depth, Compression &amp; Quality:</em> Format and color settings to use for saved images. Color depth is only shown for formats that support it, compression for PNG and TIFF, and quality for JPEG.</li>
 </ul>
 </li>
 </ul>
 <h3 id="texture-tags">Texture tags</h3>
-<p>Texture tags are strings that are used to identify images associated with different channels in your material when importing multiple textures (multi-import). You can specify unlimited tags for each channel, separated with semicolons (;).</p>
+<p>Texture tags are strings that are used to identify images associated with different channels in your material when importing multiple textures (multi-import). You can specify unlimited tags for each channel, separated with semicolons (;). Note that images matching the <em>Opacity</em> tags are imported as a mask, which is how opacity images are used when <a href="multipainting.html#painting-decals">multipainting</a> decals.</p>
+<h3 id="pie-menu">Pie menu</h3>
+<p>The tools in the PBR Painter pie menu (<em>Shift + Alt + Right Click</em> in the 3D viewport) are also saved in the addon preferences. You choose them by clicking <strong>+/-</strong> in the pie menu itself (see <a href="addon_UI.html#the-pbr-painter-pie-menu">here</a>).</p>
               
             </div>
           </div><footer>

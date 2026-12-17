@@ -62,19 +62,27 @@
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#layer-modes-filled-vs-painted">Layer Modes: Filled vs. Painted</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#channels-and-blending">Channels and Blending</a>
+        </ul>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#layer-blending">Layer Blending</a>
+    <li class="toctree-l2"><a class="reference internal" href="#adding-layers-and-channels">Adding Layers and Channels</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#refreshing-the-material">Refreshing the Material</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#layer-blending">Layer Blending</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#combining-normals">Combining Normals</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#layer-bumping">Layer Bumping</a>
     </li>
         </ul>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#layer-types-in-pbr-painter">Layer Types in PBR Painter</a>
-        <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#practical-workflow-in-pbr-painter">Practical Workflow in PBR Painter</a>
+    <li class="toctree-l2"><a class="reference internal" href="#mapping">Mapping</a>
     </li>
-        </ul>
+    <li class="toctree-l2"><a class="reference internal" href="#organising-layers">Organising Layers</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#practical-workflow-in-pbr-painter">Practical Workflow in PBR Painter</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#conclusion">Conclusion</a>
     </li>
@@ -82,7 +90,11 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                <li class="toctree-l1"><a class="reference internal" href="layer_types.html">Layer Types</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="folders.html">Folders</a>
                 </li>
               </ul>
               <ul>
@@ -90,7 +102,15 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="texture_painting.html">Texture Painting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="multipainting.html">Multipainting</a>
                 </li>
               </ul>
               <ul>
@@ -98,7 +118,23 @@
                 </li>
               </ul>
               <ul>
+                <li class="toctree-l1"><a class="reference internal" href="udims.html">UDIMs</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="importing.html">Importing Materials, Layers and Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                </li>
+              </ul>
+              <ul>
                 <li class="toctree-l1"><a class="reference internal" href="baking.html">Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="advanced_baking.html">Advanced Baking</a>
                 </li>
               </ul>
               <ul>
@@ -142,7 +178,7 @@
               
                 <h1 id="introduction-to-layered-texturing">Introduction to Layered Texturing</h1>
 <p>PBR Painter uses a layer-based system to allow you to build complex and realistic materials. This system uses Blender's shader nodes under-the-hood, generating complex node setups automatically. However, the general concepts are intuitive and easy to grasp. This documentation explains these concepts, both generally and specific to PBR Painter, to help you understand and utilise the layering system effectively.</p>
-<p>The documentation below is intended to get your started with layered texturing, both generally and specific to PBR Painter. Along with the videos, it provides a solid foundation for using PBR Painter. However, it is strongly recommended that you also check out the <a href="hands_on_tutorials.html">hands on tutorails</a>, which show how to actually apply these concepts to texture your models. </p>
+<p>The documentation below is intended to get you started with layered texturing, both generally and specific to PBR Painter. Along with the videos, it provides a solid foundation for using PBR Painter. However, it is strongly recommended that you also check out the <a href="hands_on_tutorials.html">hands on tutorials</a>, which show how to actually apply these concepts to texture your models. </p>
 <h2 id="general-concepts-of-layered-texturing">General Concepts of Layered Texturing</h2>
 <p>The video below provides an introduction to layered texturing in PBR Painter and is a great starting point if you are new to the concept:</p>
 <p>
@@ -161,43 +197,49 @@
 <p><strong>Painted Layers</strong>: Painted layers include a built-in painted mask that allows you to paint directly onto the material. This is useful as a quick and streamlined workflow for adding localised details or custom hand-painted effects. </p>
 </li>
 </ul>
-<h3 id="channels-and-blending">Channels and Blending</h3>
-<p>Each layer in PBR Painter can control multiple channels, such as color, metallic, roughness, and normals. Channels can be enabled or disabled individually. Channels are discussed in more detail <a href="channel_types.html">here.</a>.</p>
-<h3 id="layer-blending">Layer Blending</h3>
-<p>You can blend layers in all sorts of unique ways, with or without masks. Entire layers, or individual channels, can be blended with underlying layers using various blending modes (e.g., mix, multiply, overlay etc.). </p>
-<p>The most common tools available for blending (outside of masks) are:</p>
+<p>More on the different layer types <a href="layer_types.html">here.</a></p>
+<h2 id="adding-layers-and-channels">Adding Layers and Channels</h2>
+<p>Once your material is set up (see <a href="getting_started.html#setting-up-a-material">Getting Started</a>), click <strong>Add Layer</strong> above the layer list to add a new layer. When you first add a layer, it won't change anything, because none of its channels are turned on yet.</p>
+<p>Channels are the different inputs of your material, the same ones you would see on a Principled BSDF: color, metallic, roughness, normal and so on. Each channel can be turned on and off individually for each layer, by clicking the cross next to the channel name. When you turn a channel on, it starts with the value from the layers underneath (or from the background), and you can then change it. The less common channels (e.g. coat, sheen or subsurface) can be turned on in the <strong>Other Channels</strong> panel, below the layer settings.</p>
+<p>One thing that is very important to remember in PBR Painter is that <strong>a channel that isn't turned on is taken from the layers underneath</strong>. For example, if your top layer only has color turned on, its metallic will be whatever the layers below it have, or the background's metallic if none of them do. If you want a layer to cover up the metallic underneath, you need to turn metallic on for that layer.</p>
+<p>Channels and their different types (e.g. constant values, image textures and procedurals) are explained in more detail <a href="channel_types.html">here.</a></p>
+<h3 id="refreshing-the-material">Refreshing the Material</h3>
+<p>Depending on your <em>Auto-refresh materials</em> preference (see <a href="preferences.html#general-preferences">here</a>), the material may not update straight away after a change. If so, a <strong>Refresh Material</strong> button will appear in the panel, and you can click it whenever you want to update the material. Next to it is an <em>Auto Refresh</em> toggle, which turns auto-refreshing on or off for that particular material.</p>
+<h2 id="layer-blending">Layer Blending</h2>
+<p>You can blend layers in all sorts of unique ways, with or without masks. Entire layers, or individual channels, can be blended with underlying layers using various blending modes.</p>
 <ul>
 <li>
-<p><strong>Opacity</strong>: You can control the overall opacity of a layer or adjust the opacity of individual channels for fine-tuned blending.</p>
+<p><strong>Opacity</strong>: The slider next to each layer in the layer list controls the overall opacity of that layer. Setting it to zero effectively removes the layer, letting the layers underneath come through. Each channel also has its own <em>Opacity</em>, so you can, for example, fade out a layer's color while keeping its metallic at full strength.</p>
 </li>
 <li>
-<p><strong>Normal Blending</strong>: PBR Painter provides a unique "Combine Normals" feature that mathematically blends normal maps across layers for accurate results. You can also control the strength of underlying normals to achieve specific effects.</p>
+<p><strong>Blend</strong>: Each channel has a <em>Blend</em> dropdown that controls how it is combined with the layers underneath. The default is <em>Mix</em>, which simply mixes based on the opacity and masks, but you can choose all of the usual blend modes, such as <em>Multiply</em>, <em>Add</em> or <em>Overlay</em>. For example, with <em>Multiply</em>, the layer's color is multiplied by the color underneath.</p>
 </li>
 </ul>
+<h3 id="combining-normals">Combining Normals</h3>
+<p>Normals add bumps and surface detail to your material, and they are blended differently from the other channels. By default, a layer's normals simply replace the normals underneath (based on opacity and masks). Often you will want to stack them instead, so that the end result has the bumps from both layers.</p>
+<p>Lowering the opacity gets you part of the way there, but it isn't accurate. Instead, tick <strong>Combine Normals</strong> on the layer's normal channel. PBR Painter then uses a more mathematically correct node setup to combine the normals across layers. It's fairly complex, but it's all done for you. You may need to reduce the normal strength afterwards, as combining two strong normal maps can look quite extreme.</p>
+<p>With Combine Normals turned on you also get <strong>Underlying Normal Strength</strong>, which controls how strongly the normals underneath come through wherever this layer is. Combined with masks, this lets you dull (or enhance) the underlying normals only in certain areas.</p>
 <h3 id="layer-bumping">Layer Bumping</h3>
 <p>PBR Painter includes streamlined layer bumping, which allows you to offset an entire layer's surface to create raised or recessed effects. This is particularly useful for adding details like engravings or embossed patterns.</p>
-<h2 id="layer-types-in-pbr-painter">Layer Types in PBR Painter</h2>
-<p>The video below provides a detailed explanation of the specific layer types used in PBR Painter and how to use them effectively:</p>
-<p>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/krhDbO6nSRU?si=ipNtODiB_JI_J7WG" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</p>
-
-<p>PBR Painter offers three main types of layers, each designed for specific use cases. These are discussed briefly here then in more detail later in this documentation. The layer types are:</p>
-<ol>
-<li>
-<p><strong>Standard Layers</strong>:<br />
-   These are the most commonly used layers in PBR Painter. They provide a user-friendly interface for controlling material properties such as color, metallic, roughness, and more. Standard layers are designed to work seamlessly with the PBR Painter UI, allowing you to make adjustments without needing to interact directly with the underlying node setup.</p>
-</li>
-<li>
-<p><strong>Custom Nodes Layers</strong>:<br />
-   Custom nodes layers allow advanced users to break out of the constraints of the standard layer system and create entirely custom node setups. These layers still integrate with PBR Painter's masking system, enabling you to combine custom node setups with procedural or painted masks.</p>
-</li>
-<li>
-<p><strong>Multipaint Layers</strong>:<br />
-   Multipaint layers are a powerful feature introduced in PBR Painter 3. They allow you to project complex PBR materials (e.g., base color, metallic, roughness, etc.) onto your model simultaneously. This is particularly useful for painting decals or covering seams in your materials.</p>
-</li>
-</ol>
-<h3 id="practical-workflow-in-pbr-painter">Practical Workflow in PBR Painter</h3>
+<p>To use it, tick <strong>Layer Bump</strong> on the layer's normal channel. The bump follows the layer's masks (so the layer needs at least one mask), and you can control it with <em>Layer Bump Distance</em> and <em>Layer Bump Strength</em>. Tick <strong>Invert Layer Bump</strong> to push the layer into the surface instead of out of it.</p>
+<h2 id="mapping">Mapping</h2>
+<p>Every layer has its own <em>Mapping</em> settings, which control how its image textures and procedurals are placed on your model:</p>
+<ul>
+<li><strong>UV:</strong> Uses your model's UV map. You can choose which <em>UV Map</em> to use, and adjust the scale, location and rotation.</li>
+<li><strong>Box (PBR Painter):</strong> Projects the textures from all sides of the model, so you don't need UVs. This allows rotation in X, Y and Z, and the <em>Seam blend</em> setting softens the seams where the projections meet.</li>
+<li><strong>Box (Blender):</strong> Blender's simpler built-in box mapping, also with <em>Seam blend</em>.</li>
+<li><strong>GizMap Decal:</strong> Decal mapping using the separate GizMap addon (v1.3+). This lets you place a layer like a decal, and <strong>Add depth mask</strong> adds a mask that limits how far through the model the decal is projected, so it doesn't also appear on the other side.</li>
+</ul>
+<p>Note that image texture masks can be linked to the layer's mapping, so they move and scale with it (see <a href="layer_masks.html">Masks</a>).</p>
+<h2 id="organising-layers">Organising Layers</h2>
+<ul>
+<li><strong>Hiding layers:</strong> Click the eye icon next to a layer to hide it without removing it.</li>
+<li><strong>Moving layers:</strong> Use the arrows to the right of the layer list to move the selected layer up or down the stack. Layers higher in the list sit on top of the layers below.</li>
+<li><strong>Folders:</strong> Layers can be grouped into folders, which can have their own masks. See <a href="folders.html">Folders</a>.</li>
+<li><strong>Duplicating layers:</strong> <strong>Duplicate Layer/Folder</strong> makes a copy of the selected layer or folder.</li>
+<li><strong>Removing layers:</strong> When you click <strong>Remove Layer</strong>, you can tick <em>Store deleted layer</em> to keep a copy of it. Stored layers appear in the <strong>Deleted Layers</strong> panel, where you can restore them later, or delete them for good.</li>
+</ul>
+<h2 id="practical-workflow-in-pbr-painter">Practical Workflow in PBR Painter</h2>
 <p>To create a material in PBR Painter, follow these general steps:</p>
 <ol>
 <li>
@@ -228,7 +270,7 @@
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
         <a href="addon_UI.html" class="btn btn-neutral float-left" title="Overview of the Main UI"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="layer_masks.html" class="btn btn-neutral float-right" title="Masks">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="layer_types.html" class="btn btn-neutral float-right" title="Layer Types">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -254,7 +296,7 @@
       <span><a href="addon_UI.html" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="layer_masks.html" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="layer_types.html" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>

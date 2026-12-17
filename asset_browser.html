@@ -60,17 +60,27 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                <li class="toctree-l1"><a class="reference internal" href="layer_types.html">Layer Types</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="folders.html">Folders</a>
                 </li>
               </ul>
               <ul>
                 <li class="toctree-l1"><a class="reference internal" href="channel_types.html">Introduction to Channels</a>
                 </li>
               </ul>
-              <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">Using the Asset Browser</a>
-    <ul class="current">
-    </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="texture_painting.html">Texture Painting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="multipainting.html">Multipainting</a>
                 </li>
               </ul>
               <ul>
@@ -78,7 +88,31 @@
                 </li>
               </ul>
               <ul>
+                <li class="toctree-l1"><a class="reference internal" href="udims.html">UDIMs</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="importing.html">Importing Materials, Layers and Masks</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Using the Asset Browser</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#setting-up-your-pbr-painter-library">Setting Up Your PBR Painter Library</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#adding-materials-to-your-library">Adding Materials to Your Library</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#importing-from-your-library">Importing from Your Library</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
                 <li class="toctree-l1"><a class="reference internal" href="baking.html">Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="advanced_baking.html">Advanced Baking</a>
                 </li>
               </ul>
               <ul>
@@ -121,19 +155,43 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="using-the-asset-browser">Using the Asset Browser</h1>
+<p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/ideMD9HgDRw?si=e6H3YQXfVzrE33xo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</p>
+
 <p>The asset browser is a powerful tool, which was released as part of Blender 3.0. The asset browser, generally speaking,
 allows you to save and reuse your Blender assets in different projects, meaning you don't have to redo the same work
 over and over again, thereby saving precious time and energy.</p>
-<p>The asset browser is perfectly suited to be used with PBR Painter, however the setup is not intuitive. Therefore,
-the video below is dedicated to explaining the asset browser more generally and exactly how it works, while also 
-explaining how to use it most effectively within PBR Painter.</p>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/ideMD9HgDRw?si=e6H3YQXfVzrE33xo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<p>The asset browser is perfectly suited to be used with PBR Painter, as you can import materials, layers, folders and masks directly from it into your current material. This lets you build up your own library of PBR Painter materials, and mix and match them in new materials. However, the setup is not intuitive, so this page explains exactly how to set it up.</p>
+<h2 id="setting-up-your-pbr-painter-library">Setting Up Your PBR Painter Library</h2>
+<ol>
+<li>Go to Edit -&gt; Preferences -&gt; Add-ons, and expand PBR Painter.</li>
+<li>Choose an <strong>Assets Directory</strong>. This is the folder where your PBR Painter assets will be saved. Note that the asset browser also finds assets in any subfolders of this directory.</li>
+<li>PBR Painter creates an asset library called <em>PBR Painter</em> for this folder in Blender's preferences (under File Paths), if one doesn't exist already.</li>
+</ol>
+<p>In the asset browser along the bottom of the PBR Painter workspace, select the <em>PBR Painter</em> library from the dropdown if it isn't selected already. You can click refresh to update the library at any time.</p>
+<h2 id="adding-materials-to-your-library">Adding Materials to Your Library</h2>
+<p>To add materials to the library, they need to be saved in a .blend file inside your assets directory:</p>
+<ol>
+<li>Create a new file (File -&gt; New -&gt; General) and save it inside your assets directory (e.g. as <em>PBR Painter Assets.blend</em>).</li>
+<li>Create a PBR Painter material in this file, and give it a sensible name.</li>
+<li>Right click the material (in the material slots or anywhere else you can select it) and click <strong>Mark as Asset</strong>. It will now appear in the asset browser. You can also organise your assets into catalogs within the asset browser.</li>
+<li>Save the .blend file.</li>
+</ol>
+<p>Any material marked as an asset in that file will now be available in the asset browser whenever you use Blender.</p>
+<h2 id="importing-from-your-library">Importing from Your Library</h2>
+<p>In any file, right click a material in the asset browser and choose <strong>PBR Painter -&gt; Import Material</strong>. This gives you the same import options as the <em>Import</em> button in the PBR Painter panel (see <a href="importing.html">Importing</a>):</p>
+<ul>
+<li>For a <strong>PBR Painter material</strong>, you can import its layers or folders. For example, you could import just the moss layer from a mossy bricks material, along with its masks, into a concrete material.</li>
+<li>For a standard <strong>Principled BSDF material</strong>, you can import all of its nodes, or just its image textures.</li>
+</ul>
+<p>You don't need to drag the material onto your model first, as everything goes straight from your assets into a layer in PBR Painter.</p>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="channel_types.html" class="btn btn-neutral float-left" title="Introduction to Channels"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="id_maps.html" class="btn btn-neutral float-right" title="ID Maps">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="importing.html" class="btn btn-neutral float-left" title="Importing Materials, Layers and Masks"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="baking.html" class="btn btn-neutral float-right" title="Baking">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -156,10 +214,10 @@ explaining how to use it most effectively within PBR Painter.</p>
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
-      <span><a href="channel_types.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="importing.html" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="id_maps.html" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="baking.html" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>

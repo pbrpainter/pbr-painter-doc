@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>Layer Types - PBR Painter</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Layer Types";
+        var mkdocs_page_input_path = "layer_types.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="index.html" class="icon icon-home"> PBR Painter
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="index.html">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="preferences.html">Addon Preferences</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="addon_UI.html">Overview of the Main UI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layering_intro.html">Introduction to Layered Texturing</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Layer Types</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#standard-layers">Standard Layers</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#custom-nodes-layers">Custom Nodes Layers</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#multipaint-layers">Multipaint Layers</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#filled-vs-painted-layers">Filled vs. Painted Layers</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#layer-name-and-folder">Layer Name and Folder</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="folders.html">Folders</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="channel_types.html">Introduction to Channels</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="texture_painting.html">Texture Painting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="multipainting.html">Multipainting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="id_maps.html">ID Maps</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="udims.html">UDIMs</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="importing.html">Importing Materials, Layers and Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="baking.html">Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="advanced_baking.html">Advanced Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="hands_on_tutorials.html">Hands-On Tutorials</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="change_log.html">Changelog</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="final_note.html">A Final Note</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="old_tutorials.html">Old PBR Painter Tutorials</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">PBR Painter</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="index.html" class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Layer Types</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="layer-types">Layer Types</h1>
+<p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/krhDbO6nSRU?si=ipNtODiB_JI_J7WG" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</p>
+
+<p>PBR Painter offers three main types of layers, each designed for specific use cases: <strong>Standard</strong>, <strong>Custom Nodes</strong> and <strong>Multipaint</strong>. You choose the type when you click <strong>Add Layer</strong>, along with whether the layer is <em>Filled</em> or <em>Painted</em>. This page explains each of these in detail. If you are new to layers in PBR Painter, it's worth reading the <a href="layering_intro.html">introduction to layered texturing</a> first.</p>
+<p>Each layer type has its own icon in the layer list, and its own colour of node group in the shader editor, so you can tell them apart at a glance.</p>
+<h2 id="standard-layers">Standard Layers</h2>
+<p>Standard layers are the most commonly used layers in PBR Painter, and the default when adding a new layer. They provide most of PBR Painter's functionality, and are designed to be controlled entirely from the PBR Painter UI. Everything you do (turning on channels, changing a channel to a procedural or an image texture etc.) creates a node setup inside the layer's node group, but you never need to look at it.</p>
+<p>Each channel of a standard layer can be set to one of a specific number of types, each with its own settings. These are explained <a href="channel_types.html">here.</a></p>
+<h2 id="custom-nodes-layers">Custom Nodes Layers</h2>
+<p>Custom nodes layers allow advanced users to break out of the constraints of the standard layer system and create entirely custom node setups, while still taking advantage of PBR Painter's masking system.</p>
+<p>As with a standard layer, you start by turning on the channels you want to use. However, you can't change a channel's settings from the PBR Painter panel. Instead, you build the node setup yourself:</p>
+<ol>
+<li>In the shader editor, select the layer's green node group and press <em>Tab</em> to go inside it.</li>
+<li>Inside, on the left, is the group input. This brings in all of the channels from the layers underneath.</li>
+<li>Each channel you turn on goes into a masks node group, which contains all of the masks you add to the layer in PBR Painter. Connect your own nodes into the channels of this masks group (e.g. a noise texture into Base Color).</li>
+<li>The masks group mixes your nodes with the layers underneath, based on the layer's masks, and sends the result out of the layer as per a normal standard layer.</li>
+</ol>
+<p>For example, you could add a noise texture into Base Color, then add a gradient mask in PBR Painter, and your custom material will only be applied to one half of the model. You can also use the inputs from the previous layers in your own node setup if you'd like, for example to build your own masks.</p>
+<h2 id="multipaint-layers">Multipaint Layers</h2>
+<p>Multipaint layers are a powerful feature introduced in PBR Painter 3. They let you project multiple channels of a PBR material onto your model at the same time. For example, you could take a brick material, with its base color, roughness, normal and so on, and freely paint it onto your model wherever you want. This is particularly useful for painting complex decals, or for covering up seams in your materials.</p>
+<p>Turning on channels and adding masks works the same as for the other layer types. Multipaint is explained in full <a href="multipainting.html">here.</a></p>
+<h2 id="filled-vs-painted-layers">Filled vs. Painted Layers</h2>
+<p>When adding a standard or custom nodes layer, you can choose for it to be <strong>Filled</strong> or <strong>Painted</strong>:</p>
+<ul>
+<li><strong>Filled</strong> (default): The layer fills the entire material. You can add masks afterwards to control where it appears.</li>
+<li><strong>Painted</strong>: The layer is created with a painted mask already set up, so you can start painting it onto your model straight away. When you choose painted, you also choose the <em>Resolution</em> of the painted image (using the preset buttons, or by typing in the X and Y sizes), and whether to use a <em>32 bit float</em> image. If your material uses UDIMs, you can tick <em>Use UDIM resolution settings</em> instead.</li>
+</ul>
+<p>On a painted layer, the painted mask is locked at the top of the layer's mask stack, and Base Color is turned on automatically. Note that the painted mask and the Base Color texture use the same image, so you can paint the color and where the layer appears in one go. You can then turn on other channels, add more masks or change the image used by Base Color, as with any other layer.</p>
+<p>Technically, you can achieve exactly the same thing with a filled layer, by adding an image texture mask and setting it up for painting. Painted layers are simply there to make this quicker and easier. Painting is explained in more detail <a href="texture_painting.html">here.</a></p>
+<h2 id="layer-name-and-folder">Layer Name and Folder</h2>
+<p>The Add Layer window also lets you name the layer, and choose a folder to put it in. Folders are explained <a href="folders.html">here.</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="layering_intro.html" class="btn btn-neutral float-left" title="Introduction to Layered Texturing"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="folders.html" class="btn btn-neutral float-right" title="Folders">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="layering_intro.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="folders.html" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

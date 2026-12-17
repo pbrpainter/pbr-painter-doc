@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>Multipainting - PBR Painter</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Multipainting";
+        var mkdocs_page_input_path = "multipainting.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="index.html" class="icon icon-home"> PBR Painter
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="index.html">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="preferences.html">Addon Preferences</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="addon_UI.html">Overview of the Main UI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layering_intro.html">Introduction to Layered Texturing</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layer_types.html">Layer Types</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="folders.html">Folders</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="channel_types.html">Introduction to Channels</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="texture_painting.html">Texture Painting</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Multipainting</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#multipaint-layers">Multipaint Layers</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#how-a-multipaint-layer-works">How a multipaint layer works</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#setting-up-with-multi-import">Setting Up with Multi Import</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#painting">Painting</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#primary-channel">Primary channel</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#erasing-blurring-and-smearing">Erasing, blurring and smearing</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#painting-decals">Painting Decals</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#covering-up-channels-with-constant-values">Covering up channels with constant values</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#covering-seams">Covering Seams</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="id_maps.html">ID Maps</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="udims.html">UDIMs</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="importing.html">Importing Materials, Layers and Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="baking.html">Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="advanced_baking.html">Advanced Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="hands_on_tutorials.html">Hands-On Tutorials</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="change_log.html">Changelog</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="final_note.html">A Final Note</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="old_tutorials.html">Old PBR Painter Tutorials</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">PBR Painter</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="index.html" class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Multipainting</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="multipainting">Multipainting</h1>
+<p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/M9lVxz35EXs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</p>
+
+<p>Multipainting was added in PBR Painter 3, and it's a real highlight of the addon, because it's something you simply can't do in Blender on its own. Multipainting lets you projection paint multiple channels at the same time. This means you can paint decals that have multiple channels (color, roughness, normal etc.), or paint over the seams in your UV mapped PBR textures.</p>
+<h2 id="multipaint-layers">Multipaint Layers</h2>
+<p>Multipainting is done with a <strong>Multipaint</strong> layer, which you choose as the <em>Layer Type</em> when adding a layer (see <a href="layer_types.html">Layer Types</a>). Multipainting is only possible on a multipaint layer, and multipainting is the only thing a multipaint layer does, so whenever you want to multipaint, you add a multipaint layer.</p>
+<p>The layer shows the multipaint keybinding at the top of its settings: <strong>Ctrl + Shift + Left Click</strong>, used in texture paint mode.</p>
+<h3 id="how-a-multipaint-layer-works">How a multipaint layer works</h3>
+<p>When you turn on a channel on a multipaint layer, it is set to <em>Image Texture</em>, and it has two images:</p>
+<ul>
+<li><strong>Target Image:</strong> The image you paint onto. Create a new one or import one, as for any other image texture.</li>
+<li><strong>Brush Image:</strong> The image you paint <em>with</em>. This is one of the textures of the PBR material you want to paint (e.g. its base color), which is projected onto the target image.</li>
+</ul>
+<p>Each channel has its own target image and brush image, so painting projects every channel of the PBR material at once.</p>
+<h2 id="setting-up-with-multi-import">Setting Up with Multi Import</h2>
+<p>You can set up each channel by hand, but almost always you'll want to use <strong>Multi Import</strong>:</p>
+<ol>
+<li>Add a multipaint layer.</li>
+<li>Click <strong>Multi Import</strong>.</li>
+<li>Tick <em>Create Target Image Textures</em> and choose the resolution of the target images you'll be painting onto (e.g. 2K).</li>
+<li>Select all of the images of the PBR material you want to paint, and click <em>Import</em>.</li>
+</ol>
+<p>PBR Painter then turns on the right channels, creates an empty target image for each one, loads each texture as its brush image and sets up the brush ready to paint.</p>
+<h2 id="painting">Painting</h2>
+<p>The brush texture is set to <em>Stencil</em> mapping by default, so line it up on your model where you want to paint (you can change the mapping to something else, such as <em>Random</em>, if you'd prefer). Then hold <strong>Ctrl + Shift</strong> and <strong>Left Click</strong> to paint.</p>
+<p>While you are painting, only one channel is painted. When you let go of the mouse, PBR Painter goes back and paints all of the other channels in the same place. This keeps painting smooth within the limitations of Blender's texture painting, by doing the extra work after the stroke rather than during it. You can check the result by switching the <em>View Mode</em> to a single channel (in <em>More Tools</em>, see <a href="addon_UI.html#more-tools">here</a>), where you'll see the roughness, normals and so on painted in the same spot.</p>
+<h3 id="primary-channel">Primary channel</h3>
+<p>The <em>Primary channel</em> dropdown chooses which channel is painted first, while you're painting. It's set to Base Color by default, but you can change it, for example to Normal if you want to see the normals as you paint.</p>
+<h3 id="erasing-blurring-and-smearing">Erasing, blurring and smearing</h3>
+<p>To remove painted areas, use <strong>Erase Alpha</strong> in the brush settings and paint with Ctrl + Shift + Left Click as before. PBR Painter turns off the brush texture while erasing, as you don't normally need it, and turns it back on when you return to painting. You can also blur, soften and smear in the same way, and every channel is affected at once.</p>
+<p>Note that there may be a very slight delay (a fraction of a second) at the start of each stroke. For now, it helps to hold the brush still for a split second at the start of each stroke, then move smoothly after that.</p>
+<h2 id="painting-decals">Painting Decals</h2>
+<p>Many decals come with an opacity image, alongside their other channels. If you include it when using Multi Import, PBR Painter recognises it (using the <em>Opacity</em> texture tags in the <a href="preferences.html#texture-tags">addon preferences</a>) and adds it as a mask that is also part of the multipainting. The mask becomes the primary channel, so as you paint, the view switches to the mask, and when you let go the other channels are applied wherever the mask was painted. Use the channels' <em>Multiplier</em> settings to fine-tune the result.</p>
+<p>As with any layer, tick <strong>Layer Bump</strong> on the normal channel to bump the painted areas out of the surface, which often suits decals.</p>
+<h3 id="covering-up-channels-with-constant-values">Covering up channels with constant values</h3>
+<p>Remember that a channel that isn't turned on is taken from the layers underneath. For example, if you paint a non-metallic decal onto a metal, the decal will also be metallic. To fix this, turn on Metallic on the multipaint layer and set its type to <strong>Constant</strong>, with a metallic of zero. A constant channel on a multipaint layer has a <em>Mask channel</em> setting, which chooses which painted image controls where the constant value is applied.</p>
+<h2 id="covering-seams">Covering Seams</h2>
+<p>Multipainting is also great for hiding the seams in UV mapped materials:</p>
+<ol>
+<li>Add a standard layer with your base material (e.g. a fabric), using Multi Import.</li>
+<li>Add a multipaint layer on top of it, and Multi Import the same textures. You may want to put both layers in a <a href="folders.html">folder</a>.</li>
+<li>Set the brush to roughly the same scale as the underlying texture, line it up, and paint over the seams.</li>
+<li>Clean up the edges with Erase Alpha. A brush mask (e.g. a random cloud texture) with a lower strength helps the painted areas blend into the base material.</li>
+</ol>
+<p>Checking a single channel, such as the normals, can help you spot any areas that need more work. This works particularly well with displacement in Cycles, where the seams can be hidden completely.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="texture_painting.html" class="btn btn-neutral float-left" title="Texture Painting"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="id_maps.html" class="btn btn-neutral float-right" title="ID Maps">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="texture_painting.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="id_maps.html" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

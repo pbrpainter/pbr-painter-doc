@@ -60,7 +60,11 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                <li class="toctree-l1"><a class="reference internal" href="layer_types.html">Layer Types</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="folders.html">Folders</a>
                 </li>
               </ul>
               <ul>
@@ -68,7 +72,15 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="texture_painting.html">Texture Painting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="multipainting.html">Multipainting</a>
                 </li>
               </ul>
               <ul>
@@ -76,7 +88,23 @@
                 </li>
               </ul>
               <ul>
+                <li class="toctree-l1"><a class="reference internal" href="udims.html">UDIMs</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="importing.html">Importing Materials, Layers and Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                </li>
+              </ul>
+              <ul>
                 <li class="toctree-l1"><a class="reference internal" href="baking.html">Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="advanced_baking.html">Advanced Baking</a>
                 </li>
               </ul>
               <ul>
@@ -122,17 +150,45 @@
               
                 <h1 id="changelog">Changelog</h1>
 <p><em>Please note that by purchasing PBR Painter you will have access to every update that is released, for no extra cost.</em></p>
-<p>The below shows the <em>major</em> changes made to the addon over previous versions. Note that not all <em>minor</em> changes are mentioned.
-- <strong>v3.4.8:</strong>
-    - Added a check for non-local datablocks and a trigger to make material and nested datablocks local
-- <strong>v3.4.7:</strong>
-    - Fixed a bug sometimes causing an error when using background material on setup
-    Fixed a bug with multi-texture import when channel name within filename
-    Fixed a bug with single material bake on multi-material object
-    Fixed a bug when importing non-local materials
-- <strong>v3.4.6:</strong>
-    - Fixed UI bug when painting vertex color ID map using unified paint settings</p>
+<p>The below shows the <em>major</em> changes made to the addon over previous versions. Note that not all <em>minor</em> changes are mentioned.</p>
 <ul>
+<li>
+<p><strong>v3.4.9:</strong></p>
+<ul>
+<li>Port to Blender 5.3 (maintaining compatibility with earlier Blender versions)</li>
+<li>Added option to organize saved images into a subfolder named after the blend file</li>
+<li>Added the paint warning to multipaint layers, so saved image files aren't painted over</li>
+<li>Added a warning when merging layers if any channels used by the material aren't selected for baking (they would be lost)</li>
+<li>Fixed several multipainting bugs, mostly in Blender 4.3+ (setting brush images, each channel painting with its own image, images painting black or tinted, and images going missing after reopening)</li>
+<li>Fixed the brush settings in Blender 4.3+ (they now use Blender's brush asset selector)</li>
+<li>Fixed several baking and merging bugs, mostly with channel packing and emission in Blender 4+, and baked images being affected by color management</li>
+<li>Fixed several masking bugs (opacity masks from multi-texture import, seam blending on image texture masks and GizMap's Add Depth Mask)</li>
+<li>Fixed several bugs with the paint warning's Make copy option</li>
+<li>Check for updates now respects Blender's Allow Online Access setting</li>
+<li>Several minor bug fixes</li>
+</ul>
+</li>
+<li>
+<p><strong>v3.4.8:</strong></p>
+<ul>
+<li>Added a check for non-local datablocks and a trigger to make material and nested datablocks local</li>
+</ul>
+</li>
+<li>
+<p><strong>v3.4.7:</strong></p>
+<ul>
+<li>Fixed a bug sometimes causing an error when using background material on setup</li>
+<li>Fixed a bug with multi-texture import when channel name within filename</li>
+<li>Fixed a bug with single material bake on multi-material object</li>
+<li>Fixed a bug when importing non-local materials</li>
+</ul>
+</li>
+<li>
+<p><strong>v3.4.6:</strong></p>
+<ul>
+<li>Fixed UI bug when painting vertex color ID map using unified paint settings</li>
+</ul>
+</li>
 <li>
 <p><strong>v3.4.5:</strong></p>
 <ul>
@@ -192,7 +248,7 @@
 <li>Various baking bug fixes</li>
 <li>Added 32-bit float option for mask baking</li>
 <li>Ported to Blender 4.4 with multipainting fix</li>
-<li>Implemented automated automated high-poly baking to low-poly model</li>
+<li>Implemented automated high-poly baking to low-poly model</li>
 </ul>
 </li>
 <li>
@@ -423,7 +479,7 @@
 <li>Added vertex color option for ID maps</li>
 <li>Added new "View Mode" option, accessible via the three dots button next to the layer stack. You can now select either Material (which is the standard view) or Single Channel. </li>
 <li>Added vertex color as an option for ID map, with the Fill Selected Faces feature. This will fill the selected faces with the vertex color that is selected (very useful for quickly creating ID maps for materials).</li>
-<li>Addded the option to create an Exportable Material when baking. This will setup a new material (or use a material from a dropdown menu) with the baked textures, ready to export</li>
+<li>Added the option to create an Exportable Material when baking. This will setup a new material (or use a material from a dropdown menu) with the baked textures, ready to export</li>
 </ul>
 </li>
 <li>

@@ -60,19 +60,53 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                <li class="toctree-l1"><a class="reference internal" href="layer_types.html">Layer Types</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="folders.html">Folders</a>
                 </li>
               </ul>
               <ul class="current">
                 <li class="toctree-l1 current"><a class="reference internal current" href="#">Introduction to Channels</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#channel-types-explained">Channel Types explained</a>
+    <li class="toctree-l2"><a class="reference internal" href="#constant">Constant</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#image-texture">Image Texture</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#adjusting-the-image">Adjusting the image</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#normal-maps-and-bump-maps">Normal maps and bump maps</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#painting-on-images">Painting on images</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#mapping">Mapping</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#multi-import">Multi Import</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#procedural">Procedural</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#link-to-masks">Link to Masks</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#random">Random</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#node-group">Node Group</a>
     </li>
     </ul>
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="texture_painting.html">Texture Painting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="multipainting.html">Multipainting</a>
                 </li>
               </ul>
               <ul>
@@ -80,7 +114,23 @@
                 </li>
               </ul>
               <ul>
+                <li class="toctree-l1"><a class="reference internal" href="udims.html">UDIMs</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="importing.html">Importing Materials, Layers and Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                </li>
+              </ul>
+              <ul>
                 <li class="toctree-l1"><a class="reference internal" href="baking.html">Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="advanced_baking.html">Advanced Baking</a>
                 </li>
               </ul>
               <ul>
@@ -123,17 +173,81 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="introduction-to-channels">Introduction to Channels</h1>
-<h2 id="channel-types-explained">Channel Types explained</h2>
 <p>
-The video below explains Channels in PBR Painter, as well as the different types that are available for acheiving different effects.
-<iframe width="560" height="315" src="https://www.youtube.com/embed/5AvdFg7Jrm4?si=VAaaq2_fsWJiGtka" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/5AvdFg7Jrm4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </p>
+
+<p>Channels are the different inputs of your material, such as color, metallic, roughness and normal. Each layer has its own set of channels, which can be turned on and off individually (see <a href="layering_intro.html#adding-layers-and-channels">here</a> for how channels stack across layers). Once a channel is turned on, its <em>Type</em> dropdown controls where its value comes from. This page explains each of the channel types and their settings.</p>
+<p>The channel types are:</p>
+<ul>
+<li><strong>Constant</strong></li>
+<li><strong>Image Texture</strong></li>
+<li><strong>Procedural</strong></li>
+<li><strong>Link to Masks</strong></li>
+<li><strong>Random</strong></li>
+<li><strong>Node Group</strong></li>
+</ul>
+<p>Note that channels on multipaint layers can only be <em>Constant</em> or <em>Image Texture</em> (see <a href="multipainting.html">Multipainting</a>).</p>
+<h2 id="constant">Constant</h2>
+<p>The default type for all channels. As the name suggests, this applies a constant value (e.g. a single color, or a single metallic value) across the whole layer. You can still use masks to control where the layer appears, but the value itself doesn't change.</p>
+<h2 id="image-texture">Image Texture</h2>
+<p>This adds an image texture to the channel. You can create a <strong>New</strong> image (for example to paint on), or <strong>Import</strong> an image from a file. By default, the image is UV mapped onto your model, but you can change this in the layer's <em>Mapping</em> settings (see below).</p>
+<p>Next to the image, you can choose which output to use: the full <em>Color</em>, or just the <em>R</em>, <em>G</em>, <em>B</em> or <em>Alpha</em> channel (converted to greyscale). You can also change the image's <em>Color space</em>, <em>Interpolation</em> and <em>Extension</em>.</p>
+<h3 id="adjusting-the-image">Adjusting the image</h3>
+<p>There are several ways to adjust an image, and you can use any combination of them to get your final result:</p>
+<ul>
+<li><strong>Use AO Texture</strong> (Base Color only): Adds an ambient occlusion image, which is multiplied over the base color by default. You can change the <em>AO Blend</em> mode and the <em>AO Strength</em>.</li>
+<li><strong>Adjust HSV:</strong> Adds hue, saturation and value controls.</li>
+<li><strong>Adjust RGB curves:</strong> Adds an RGB curves node, so you can adjust the curves of the image (e.g. making it more red).</li>
+<li><strong>Use Color Ramp:</strong> Takes the greyscale value of the image and maps it through a color ramp. This gives you full control over how the image maps to your final values.</li>
+</ul>
+<h3 id="normal-maps-and-bump-maps">Normal maps and bump maps</h3>
+<p>On the Normal channel, tick <strong>Bump map</strong> if your image is a bump (greyscale height) map rather than a normal map. Tick <strong>Invert</strong> to invert the normals.</p>
+<h3 id="painting-on-images">Painting on images</h3>
+<p>You can paint directly onto a channel's image (see <a href="texture_painting.html">Texture Painting</a>). If you try to paint on an image that you imported from a file, PBR Painter will show a paint warning, because saving would overwrite your original file. You can choose to:</p>
+<ul>
+<li><strong>Pack image:</strong> Packs the image into the .blend file, so it's saved independently of the original file.</li>
+<li><strong>Make copy:</strong> Makes a copy of the image with a new file path.</li>
+<li><strong>Do nothing:</strong> Paints on the original image. You will be warned that you risk overwriting the original file.</li>
+</ul>
+<h3 id="mapping">Mapping</h3>
+<p>The mapping is set for the whole layer, so all of a layer's image textures (and procedurals) stay lined up. By default this is <em>UV</em>, but you can change it to <em>Box</em> mapping, which projects the image onto your model from different directions. <em>Seam blend</em> blends these projections together. All of the mapping options are explained <a href="layering_intro.html#mapping">here.</a></p>
+<h3 id="multi-import">Multi Import</h3>
+<p>Setting up each channel one at a time can be slow, especially if you have a large library of PBR textures. Instead, click <strong>Multi Import</strong> (next to the layer list) and select all of the images for a material at once. PBR Painter will turn on the right channels, set them to Image Texture and assign each image based on its filename. For example, <em>wood_basecolor.png</em> goes into Base Color, <em>wood_roughness.png</em> into Roughness and <em>wood_normal.png</em> into Normal. It will also pick up ambient occlusion and height images.</p>
+<p>A few things to note:</p>
+<ul>
+<li>The names that PBR Painter looks for (e.g. <em>albedo</em>, <em>diffuse</em> or <em>base_color</em>) are called <em>texture tags</em>, and you can add your own in the <a href="preferences.html#texture-tags">addon preferences.</a></li>
+<li>A <em>gloss</em> or <em>glossiness</em> image is imported into Roughness and inverted automatically, as glossiness is the opposite of roughness.</li>
+<li>A <em>bump</em> image is imported into Normal with <em>Bump map</em> ticked.</li>
+<li>Height images can look extreme at first, so you may need to reduce the displacement scale, or not use the height image at all.</li>
+</ul>
+<p>If your PBR material also comes with an opacity (or alpha) image, you can add it as an <em>Image Texture</em> mask and tick <em>Link to PBR texture mapping</em>, so the mask stays lined up with the layer's textures (see <a href="layer_masks.html">Masks</a>).</p>
+<h2 id="procedural">Procedural</h2>
+<p>Uses a procedural texture for the channel. You can choose the procedural type (<em>Noise</em>, <em>Voronoi</em>, <em>Wave</em> or <em>Brick</em>) and change all of its settings, and optionally use a color ramp.</p>
+<h2 id="link-to-masks">Link to Masks</h2>
+<p>Links the channel to the output of the layer's mask stack. For example, with a procedural noise mask on the layer, linking the base color to the masks and adding a color ramp lets you map the white areas of the mask to one color and the black areas to another. You can do the same with any channel, which is great for effects where a channel follows the masking.</p>
+<p>There are two extra settings:</p>
+<ul>
+<li><strong>Multiplier:</strong> Increases the strength of the mask for this channel.</li>
+<li><strong>Ignore Mask:</strong> Uses the mask stack to set the channel's value, but doesn't mask the layer with it. In other words, the channel follows the mask, but the layer covers everything.</li>
+</ul>
+<h2 id="random">Random</h2>
+<p>Creates a random greyscale value for every object that uses the material, so each copy of an object gets a different value. Add a color ramp to turn this into a random color from a gradient. This works with any channel, and is a really useful way of adding variation when you have many copies of the same object.</p>
+<h2 id="node-group">Node Group</h2>
+<p>Uses your own node group for the channel. This is useful if you have a node setup that you use often that isn't available in PBR Painter.</p>
+<ol>
+<li>Create the node group in the shader editor (select the nodes and press <em>Ctrl + G</em>), and connect up its output. You can then delete it from the shader editor, as the node group itself stays in the file.</li>
+<li>Set the channel to <em>Node Group</em> and click <strong>Load node group</strong>, then select your node group.</li>
+<li>Choose the <em>Output socket</em> to use for the channel.</li>
+</ol>
+<p>The node group's inputs then appear in the PBR Painter panel under <em>Node group inputs</em>, so you can change them from there (e.g. a noise scale and detail).</p>
+<p>This is another way to add your own nodes to a layer, alongside <a href="layer_types.html#custom-nodes-layers">custom nodes layers</a>. The difference is that a node group only replaces a single channel, so you can still use all of the other channels and masking in the normal way.</p>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="layer_masks.html" class="btn btn-neutral float-left" title="Masks"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="asset_browser.html" class="btn btn-neutral float-right" title="Using the Asset Browser">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="folders.html" class="btn btn-neutral float-left" title="Folders"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="layer_masks.html" class="btn btn-neutral float-right" title="Masks">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -156,10 +270,10 @@ The video below explains Channels in PBR Painter, as well as the different types
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
-      <span><a href="layer_masks.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="folders.html" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="asset_browser.html" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="layer_masks.html" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>

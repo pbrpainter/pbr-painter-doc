@@ -60,7 +60,11 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                <li class="toctree-l1"><a class="reference internal" href="layer_types.html">Layer Types</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="folders.html">Folders</a>
                 </li>
               </ul>
               <ul>
@@ -68,23 +72,53 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="texture_painting.html">Texture Painting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="multipainting.html">Multipainting</a>
                 </li>
               </ul>
               <ul>
                 <li class="toctree-l1"><a class="reference internal" href="id_maps.html">ID Maps</a>
                 </li>
               </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="udims.html">UDIMs</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="importing.html">Importing Materials, Layers and Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                </li>
+              </ul>
               <ul class="current">
                 <li class="toctree-l1 current"><a class="reference internal current" href="#">Baking</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#basics">Basics</a>
+    <li class="toctree-l2"><a class="reference internal" href="#configurations-and-baker-source">Configurations and Baker Source</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#advanced">Advanced</a>
+    <li class="toctree-l2"><a class="reference internal" href="#general-bake-settings">General Bake Settings</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#baking-high-poly-details-to-a-low-poly-model">Baking High Poly Details to a Low Poly Model</a>
+    <li class="toctree-l2"><a class="reference internal" href="#exporting-your-material">Exporting Your Material</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#merging-layers">Merging Layers</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#baking-masks">Baking Masks</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#mesh-maps">Mesh Maps</a>
     </li>
     </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="advanced_baking.html">Advanced Baking</a>
                 </li>
               </ul>
               <ul>
@@ -127,34 +161,56 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="baking">Baking</h1>
-<p>PBR Painter offers a comprehensive baking system, allowing you to take your complex, multilayer materials and turn them
-into a set of textures. Below are two videos explaining the various baking features in PBR Painter, with the first covering
-the basics and the second covering the more advanced features.</p>
-<h2 id="basics">Basics</h2>
 <p>
-This video gives an overview of PBR Painter's baking system, explaining how to take your finished material and turn it into a set of baked textures.
-
 <iframe width="560" height="315" src="https://www.youtube.com/embed/lnGBSeE_eEk?si=Qulrp13oraTlKqqv" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </p>
-<h2 id="advanced">Advanced</h2>
-<p>
-This video explains the advanced features in PBR Painter's baking system, mostly related to channel-packing.
-<br>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/MsO4jEq8otU?si=2wPAHqTspNi-SktH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</p>
 
-<h2 id="baking-high-poly-details-to-a-low-poly-model">Baking High Poly Details to a Low Poly Model</h2>
-<p>
-This video explains how to bake high-poly details (e.g. sculpted details) from a high poly mesh to a low poly mesh.
-<br>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/vm6s-gCbTBM?si=Shrw_2zDiuJMZwrd" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</p>
+<p>PBR Painter offers a comprehensive baking system, allowing you to take your complex, multilayer materials and turn them
+into a set of textures. This page covers the basics: exporting your material as a set of textures, merging layers, baking masks and baking mesh maps. The more advanced features, such as custom filenames, channel packing and baking from a high poly model, are explained in <a href="advanced_baking.html">Advanced Baking.</a></p>
+<p>Everything to do with baking is in the <strong>Baking</strong> tab of the main PBR Painter panel, which has three sections: <em>General Bake Settings</em>, <em>Mesh Maps</em> and <em>Material Exporting</em>.</p>
+<h2 id="configurations-and-baker-source">Configurations and Baker Source</h2>
+<p>At the top of the Baking tab you can <strong>Save config</strong> to save all of your current bake settings, then choose and <strong>Load config</strong> later. Configurations are saved in the addon preferences, so they are available in all of your projects. This is really useful if you use the same baking workflow over and over again, for example for a particular game engine.</p>
+<p>The <em>Baker source</em> controls where the bake settings are stored: <em>Scene</em> (default), where the same settings are used for every material in the scene, or <em>Material</em>, where each material has its own settings.</p>
+<h2 id="general-bake-settings">General Bake Settings</h2>
+<ul>
+<li><strong>Normal format:</strong> <em>OpenGL</em> (default) or <em>DirectX</em>, depending on where you'll use the textures.</li>
+<li><strong>Bake displacement to normals:</strong> Only shown if a layer uses displacement. Bakes the displacement into the normal map.</li>
+<li><strong>Overwrite existing textures:</strong> Overwrites any textures previously baked for the material, rather than creating new ones.</li>
+<li><strong>Include resolution in filename:</strong> Adds the resolution (e.g. <em>4K</em>) to the end of each baked image's name.</li>
+<li><strong>Use custom texture filename:</strong> Lets you set exactly how baked images are named (see <a href="advanced_baking.html#custom-texture-filenames">Advanced Baking</a>).</li>
+<li><strong>Save textures externally:</strong> Saves the baked images to a folder, rather than keeping them only in Blender. If your addon preferences are set to save images externally (see <a href="preferences.html#image-saving-preferences">here</a>) and the .blend file is saved, you can tick <em>Use addon preferences</em> to use those settings. Otherwise, choose a <em>Directory</em> and the image format settings here.</li>
+</ul>
+<p>Note that baked images are not affected by the scene's color management settings (e.g. exposure or look), so the baked colors always match your material.</p>
+<h2 id="exporting-your-material">Exporting Your Material</h2>
+<p>When you're happy with your material, open <em>Material Exporting</em>:</p>
+<ul>
+<li><strong>Resolution:</strong> Use the preset buttons, or type in the X and Y sizes. If your material uses <a href="udims.html">UDIMs</a>, you can tick <em>Use UDIM resolution settings</em> instead.</li>
+<li><strong>Margin:</strong> How far the baked pixels extend past the edges of your UV islands. You can generally leave this at the default (16 pixels).</li>
+<li><strong>Bake Samples:</strong> You can usually leave this at 1. Increase it if your material uses ambient occlusion or bevel nodes, which need more samples to bake without noise.</li>
+<li><strong>UV Map:</strong> Which UV map to bake to, if your mesh has more than one.</li>
+<li><strong>Create exportable material:</strong> Creates a new material with the baked images, set up in the standard way for Blender materials (image textures feeding into a Principled BSDF). This is the material you would use to export your model to other programs. You can choose to create a new material, or update an existing exportable material, and turn on a fake user so it isn't lost when you close Blender.</li>
+<li><strong>Channel selection:</strong> <em>Automatic</em> (default) finds every channel used by your layers and bakes them all. <em>Manual</em> lets you choose exactly which channels to bake, and also gives you the option of channel packing (see <a href="advanced_baking.html#channel-packing">Advanced Baking</a>).</li>
+</ul>
+<p>Then click <strong>Bake!</strong>. PBR Painter bakes each channel in turn, then sets up the exportable material if you asked for one. By default, each image is named after the object, followed by the channel and the resolution (e.g. <em>Cube Base Color 4K</em>), and merged images also end in <em>(merged)</em>.</p>
+<p>If you have more than one object selected, you can tick <em>Bake all selected objects to a single material</em>, which bakes all of them into the same set of images.</p>
+<h2 id="merging-layers">Merging Layers</h2>
+<p>Merging works like baking, but instead of creating a separate material, it bakes all of your visible layers into a single layer. Click <strong>Merge!</strong> in <em>Material Exporting</em> (the settings are the same as for baking). You can tick <em>Backup current material</em> to keep a copy of the material as it was before merging.</p>
+<p>The result is a single <em>Merged Layers</em> layer, with the baked images as image textures in each channel. This is really useful when you're working with many layers, as merging reduces the computational load of rendering the material. Merging also works with channel packing.</p>
+<p>If the object has more than one material, you can also tick <em>Merge all materials on model to a single material</em>.</p>
+<h2 id="baking-masks">Baking Masks</h2>
+<p>Masks can be baked to images too, either one at a time with <strong>Bake to image texture</strong>, or all at once with <strong>Merge Visible Masks</strong>. This is explained <a href="layer_masks.html#baking-and-merging-masks">here.</a> As with material exporting, increase the bake samples for masks that use ambient occlusion or bevel nodes.</p>
+<h2 id="mesh-maps">Mesh Maps</h2>
+<p>Mesh maps are covered in the <a href="advanced_baking.html">Advanced Baking</a> video. They are images that describe different properties of your mesh: <em>Position</em>, <em>Normal</em>, <em>Bevel</em>, <em>True Normal</em>, <em>Tangent</em>, <em>Pointiness</em> and <em>Ambient Occlusion</em>. You can bake any of these in advance, and PBR Painter will use them instead of generating the same information with nodes. This speeds things up, and also means that masks which would normally need Cycles (e.g. pointiness or ambient occlusion) also work in Eevee.</p>
+<p>To bake mesh maps, open <em>Mesh Maps</em>, set the resolution, margin, samples and UV map, tick the maps you want, and click <strong>Bake selected mesh maps!</strong>. Some maps have their own settings, such as the <em>Bevel Samples</em> and radius for Bevel, or the <em>Distance</em>, <em>AO Samples</em> and <em>Local AO</em> for Ambient Occlusion. You can also import an existing image as a mesh map, using the folder icon next to it.</p>
+<p>You can preview each mesh map in the viewport. Before baking, some maps can only be previewed in Cycles, but once baked they can be previewed in Eevee as well.</p>
+<p>At the moment, mesh maps are mainly used by masks. When adding a mask, <em>Use baked mesh map(s) where possible</em> (on by default) uses any baked mesh maps instead of nodes. If you bake a mesh map later, any existing masks with this ticked are updated to use it automatically.</p>
+<p>The Normal mesh map has two more options: <em>Use as background normals</em>, which uses it as the normals of your material's background, and <em>Bake from High Poly</em>, which is explained in <a href="advanced_baking.html#baking-from-a-high-poly-model">Advanced Baking.</a></p>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="id_maps.html" class="btn btn-neutral float-left" title="ID Maps"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="hands_on_tutorials.html" class="btn btn-neutral float-right" title="Hands-On Tutorials">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="asset_browser.html" class="btn btn-neutral float-left" title="Using the Asset Browser"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="advanced_baking.html" class="btn btn-neutral float-right" title="Advanced Baking">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -177,10 +233,10 @@ This video explains how to bake high-poly details (e.g. sculpted details) from a
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
-      <span><a href="id_maps.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="asset_browser.html" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="hands_on_tutorials.html" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="advanced_baking.html" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>

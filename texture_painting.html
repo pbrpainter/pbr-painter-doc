@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>Texture Painting - PBR Painter</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Texture Painting";
+        var mkdocs_page_input_path = "texture_painting.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="index.html" class="icon icon-home"> PBR Painter
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="index.html">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="preferences.html">Addon Preferences</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="addon_UI.html">Overview of the Main UI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layering_intro.html">Introduction to Layered Texturing</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layer_types.html">Layer Types</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="folders.html">Folders</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="channel_types.html">Introduction to Channels</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Texture Painting</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#painting-a-mask">Painting a Mask</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#painting-a-channel">Painting a Channel</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#painted-layers">Painted Layers</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#brush-settings">Brush Settings</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#brush-texture-and-brush-mask">Brush Texture and Brush Mask</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#masking-where-you-paint">Masking Where You Paint</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#stopping-painting">Stopping Painting</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="multipainting.html">Multipainting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="id_maps.html">ID Maps</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="udims.html">UDIMs</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="importing.html">Importing Materials, Layers and Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="baking.html">Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="advanced_baking.html">Advanced Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="hands_on_tutorials.html">Hands-On Tutorials</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="change_log.html">Changelog</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="final_note.html">A Final Note</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="old_tutorials.html">Old PBR Painter Tutorials</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">PBR Painter</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="index.html" class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Texture Painting</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="texture-painting">Texture Painting</h1>
+<p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/mykGK72F1pE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</p>
+
+<p>There are a few different ways to paint in PBR Painter. You can paint a <strong>mask</strong>, to control where a layer appears, or you can paint a <strong>channel</strong>, such as the base color, directly. A <a href="layer_types.html#filled-vs-painted-layers">painted layer</a> is simply a quick way of setting up both at once. There is also <a href="multipainting.html">multipainting</a>, which paints several channels at the same time.</p>
+<h2 id="painting-a-mask">Painting a Mask</h2>
+<ol>
+<li>Add a layer (filled is fine) and turn on its color, so you can see what's happening.</li>
+<li>Add an <strong>Image Texture</strong> mask (see <a href="layer_masks.html">Masks</a>). The layer will disappear, because the mask has no image yet and is masking the whole layer.</li>
+<li>Choose an image for the mask. You can select an existing image in Blender, import one from a file, or create a <strong>New</strong> one. For a new image you can set:<ul>
+<li><em>Image Name</em></li>
+<li><em>Image Color:</em> the starting colour. Black is usually what you want for a mask, as it hides the layer everywhere except where you paint.</li>
+<li><em>Resolution:</em> use the preset buttons, or type in the X and Y sizes.</li>
+<li><em>Alpha:</em> whether the image has an alpha channel. You don't need this for a mask.</li>
+<li><em>32 Bit Float:</em> uses a higher bit depth. This is especially useful with <a href="layering_intro.html#layer-bumping">layer bumping</a>, where normals look much smoother with a 32 bit float image.</li>
+</ul>
+</li>
+<li>Click <strong>Paint</strong> next to the image. PBR Painter switches to texture paint mode and sets the mask as the image to paint on.</li>
+<li>Paint with white to reveal the layer, and black to hide it again.</li>
+</ol>
+<p>Every channel you turn on for the layer will appear wherever you paint, so you can paint on color, roughness, a layer bump and so on in one go. If layer bumping looks blocky, try lowering the bump strength and distance, increasing the resolution or using a 32 bit float image.</p>
+<h2 id="painting-a-channel">Painting a Channel</h2>
+<ol>
+<li>Turn on a channel (e.g. Base Color) and change its <em>Type</em> to <strong>Image Texture</strong>.</li>
+<li>Select an existing image, import one, or create a <strong>New</strong> one, as above.</li>
+<li>Click <strong>Paint</strong> next to the image, then paint with whatever colour you like.</li>
+</ol>
+<p>This time you are painting the channel's image itself, rather than where the layer appears. Note that if you paint on an image you imported from a file, PBR Painter will warn you first, as saving would overwrite your original file (see <a href="channel_types.html#painting-on-images">here</a>).</p>
+<h2 id="painted-layers">Painted Layers</h2>
+<p>A painted layer sets all of this up for you: it adds a painted mask locked to the top of the mask stack, turns on Base Color and uses the same image for both. As the painted image starts with an alpha of zero everywhere, the layer only appears where you paint. Use <strong>Erase Alpha</strong> in the brush settings to rub out what you've painted.</p>
+<h2 id="brush-settings">Brush Settings</h2>
+<p>The brush settings are on the left of the PBR Painter workspace. Many of these are Blender's normal texture painting settings, organised to make them easier to use, but a few are specific to PBR Painter:</p>
+<ul>
+<li><strong>Radius</strong> and <strong>Strength:</strong> As in Blender. You can change the radius with <em>F</em>.</li>
+<li><strong>Radius Lock:</strong> Either <em>Viewport</em>, which keeps the brush the same size on screen (Blender's default), or <em>Focal Point</em>, which keeps the brush the same size relative to your focal point as you zoom in and out. This is useful for keeping a constant brush size on the model while zooming.</li>
+<li><strong>Paint / Erase Alpha:</strong> Switches between painting and erasing alpha. Erasing alpha is particularly useful on painted layers (see above).</li>
+<li><strong>White / Black:</strong> Quickly switches the brush colour between white and black, which is handy when painting masks.</li>
+<li><strong>Stroke</strong> and <strong>Falloff:</strong> Blender's normal stroke and falloff settings.</li>
+</ul>
+<h3 id="brush-texture-and-brush-mask">Brush Texture and Brush Mask</h3>
+<p>These are also from Blender, but organised in a more intuitive way:</p>
+<ul>
+<li><strong>Brush Texture:</strong> Paints a texture instead of a solid colour. Add a new texture, then set its type (e.g. <em>Clouds</em>). You can change the texture mapping (e.g. <em>Random</em> or <em>3D</em>), or use an <em>Image</em> texture to paint a decal.</li>
+<li><strong>Brush Mask:</strong> Uses the greyscale values of a texture to mask the brush. For example, with a cloud texture as the brush mask, a blue brush paints blue in a cloudy pattern. This lets you do more realistic and sophisticated painting, and you can build up a library of images to use as brush masks.</li>
+</ul>
+<h2 id="masking-where-you-paint">Masking Where You Paint</h2>
+<p>Whenever you are painting, you will also see these options next to the image:</p>
+<ul>
+<li><strong>Paint Mask:</strong> Only paints on the faces you selected in edit mode. For example, select some faces in edit mode, turn on <em>Paint Mask</em>, then return to painting, and nothing outside those faces will be painted. This is great for isolating part of your model.</li>
+<li><strong>Hide other slots:</strong> Hides the faces assigned to other material slots, so you only see (and paint) the current material's faces.</li>
+<li><strong>Show all:</strong> Shows all of the faces again.</li>
+</ul>
+<p>The last two are only useful when your object has more than one material slot.</p>
+<h2 id="stopping-painting">Stopping Painting</h2>
+<p>When you are painting a mask, the <em>Masks</em> panel shows <strong>Currently painting:</strong> followed by the image name. Click it to stop painting.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="layer_masks.html" class="btn btn-neutral float-left" title="Masks"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="multipainting.html" class="btn btn-neutral float-right" title="Multipainting">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="layer_masks.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="multipainting.html" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

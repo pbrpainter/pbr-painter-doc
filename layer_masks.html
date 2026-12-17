@@ -59,20 +59,50 @@
                 <li class="toctree-l1"><a class="reference internal" href="layering_intro.html">Introduction to Layered Texturing</a>
                 </li>
               </ul>
-              <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">Masks</a>
-    <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#introduction-to-layer-masks">Introduction to Layer Masks</a>
-    </li>
-    </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layer_types.html">Layer Types</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="folders.html">Folders</a>
                 </li>
               </ul>
               <ul>
                 <li class="toctree-l1"><a class="reference internal" href="channel_types.html">Introduction to Channels</a>
                 </li>
               </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Masks</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#how-masks-work">How Masks Work</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#mask-types">Mask Types</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#using-baked-mesh-maps">Using baked mesh maps</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#mask-settings">Mask Settings</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#image-texture-masks">Image texture masks</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-mask-stack">The Mask Stack</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#managing-masks">Managing Masks</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#baking-and-merging-masks">Baking and Merging Masks</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                <li class="toctree-l1"><a class="reference internal" href="texture_painting.html">Texture Painting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="multipainting.html">Multipainting</a>
                 </li>
               </ul>
               <ul>
@@ -80,7 +110,23 @@
                 </li>
               </ul>
               <ul>
+                <li class="toctree-l1"><a class="reference internal" href="udims.html">UDIMs</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="importing.html">Importing Materials, Layers and Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                </li>
+              </ul>
+              <ul>
                 <li class="toctree-l1"><a class="reference internal" href="baking.html">Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="advanced_baking.html">Advanced Baking</a>
                 </li>
               </ul>
               <ul>
@@ -123,25 +169,72 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="masks">Masks</h1>
-<p>Masks are a critical component of any layer based texturing system. Masks let you choose where on the model your layers should appear, which can be achieved in
-numerous ways, including using procedural effects, texture painting, image textures and much more. Masks can be procedural (e.g., noise, gradients) or painted, and multiple masks can be combined for different effects. There is also a built-in (and expanding) library of <em>Smart Masks</em> which can be used to create instant complex effects, like peeling paint, rust, puddles, condensation and more.</p>
-<p>For example:
-- A procedural noise mask can create a weathered effect by applying a layer only to certain areas of the material.
-- A painted mask allows you to manually define areas where a layer should be visible.</p>
-<p>Masks can also be previewed and adjusted in real-time, making it easy to refine your material.</p>
-<p>This section of the documentation is dedicated to explaining how and why to use masks more generally, while also covering the masks that are available in PBR Painter.</p>
-<h2 id="introduction-to-layer-masks">Introduction to Layer Masks</h2>
 <p>
-The video below introduces layer masks generally, and explains the masking system used in PBR Painter. With this video you should be able to understand the concepts
-behind masking and also be able to implement masks into your own PBR Painter workflow.
 <iframe width="560" height="315" src="https://www.youtube.com/embed/1PHuyK2MxGE?si=zeGzXg7wJCsSWLd6" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </p>
+
+<p>Masks are a critical component of any layer based texturing system. Masks let you choose where on the model your layers should appear, which can be achieved in
+numerous ways, including using procedural effects, texture painting, image textures and much more. Masks can be procedural (e.g., noise, gradients) or painted, and multiple masks can be combined for different effects. There is also a built-in (and expanding) library of <em>Smart Masks</em> which can be used to create instant complex effects, like peeling paint, rust, puddles, condensation and more.</p>
+<p>For example:</p>
+<ul>
+<li>A procedural noise mask can create a weathered effect by applying a layer only to certain areas of the material.</li>
+<li>A painted mask allows you to manually define areas where a layer should be visible.</li>
+</ul>
+<p>Masks can also be previewed and adjusted in real-time, making it easy to refine your material.</p>
+<h2 id="how-masks-work">How Masks Work</h2>
+<p>Masks belong to layers (or <a href="folders.html">folders</a>), so the masks you see in the sidebar are the masks for the selected layer. A mask is a greyscale image: the layer appears where the mask is white, and the layers underneath (or the background) come through where it is black, with grey areas in between. A single mask masks all of the layer's channels at once.</p>
+<p>To add a mask, select a layer and click <strong>Add a new mask</strong> in the <em>Masks</em> panel of the sidebar. Choose the mask type and click <em>OK</em>. Click <strong>Preview Mask</strong> to see the selected mask in the viewport, which makes it much easier to see what it's doing.</p>
+<h2 id="mask-types">Mask Types</h2>
+<ul>
+<li><strong>Smart Mask:</strong> Preset masks designed to achieve a specific effect: <em>Cracks</em>, <em>Scratches</em>, <em>Grunge (AO)</em>, <em>Edge Wear (Cycles)</em>, <em>Rust (AO)</em>, <em>Chipped Paint (Cycles)</em>, <em>Puddles</em> and <em>Condensation</em>. This library is growing, so there may be more by the time you read this.</li>
+<li><strong>Image Texture:</strong> Uses an image as a mask, either one you import or a new one that you paint (see <a href="texture_painting.html">Texture Painting</a>).</li>
+<li><strong>Geometric:</strong> Based on the geometry of your mesh: <em>Pointiness</em>, <em>Bevel</em>, <em>Normal Direction</em>, <em>Displacement Threshold</em> and <em>Position Threshold</em>.</li>
+<li><strong>Procedural:</strong> Based on procedural textures: <em>Noise</em>, <em>Voronoi</em>, <em>Wave</em> and <em>Brick</em>.</li>
+<li><strong>Gradient:</strong> A gradient across your model.</li>
+<li><strong>Ambient Occlusion:</strong> Masks the crevices of your model. You can also tick <em>Generate AO from normals</em> to include the detail from your normal maps.</li>
+<li><strong>Layer:</strong> Uses the mask stack of another layer in the same material, so the two layers always line up.</li>
+<li><strong>Node Group:</strong> Uses your own node group as a mask, in the same way as a <a href="channel_types.html#node-group">node group channel.</a></li>
+</ul>
+<p>Note that masks marked <em>(Cycles)</em> only work properly in Cycles, and masks marked <em>(AO)</em> need ambient occlusion, which Eevee doesn't use by default. You can still use them in Eevee by baking them (see <a href="#baking-and-merging-masks">below</a>).</p>
+<h3 id="using-baked-mesh-maps">Using baked mesh maps</h3>
+<p>When adding a mask, you'll see the option <em>Use baked mesh map(s) where possible</em>. Many masks use information about your mesh, such as its curvature or ambient occlusion. In the <em>Baking</em> tab you can bake this information to images in advance (called mesh maps, see <a href="baking.html#mesh-maps">Baking</a>). Using them helps with performance, and makes some of these masks work in Eevee.</p>
+<h2 id="mask-settings">Mask Settings</h2>
+<p>Selecting a mask shows its settings in the sidebar, in up to three sections:</p>
+<ol>
+<li><strong>The mask's own settings:</strong> These depend on the mask type. For example, for a procedural noise mask you can change the noise type, scale, detail and so on, exactly as you would on a noise node in Blender.</li>
+<li><strong>Color ramps:</strong> Every mask has two color ramps. The first applies to this mask only. Dragging the black and white sliders lets you control how much of the mask is black or white, and you can add extra points to create more complex patterns. Click <em>Invert</em> to flip every point of the color ramp. The second color ramp applies to the whole mask stack (see below).</li>
+<li><strong>Mapping:</strong> Controls the mask's scale, location and rotation, and whether it uses <em>Object</em> or <em>UV</em> coordinates.</li>
+</ol>
+<h3 id="image-texture-masks">Image texture masks</h3>
+<p>Image texture masks have their own <em>Mapping</em> options, which are the same as the layer mapping options (<em>UV</em>, <em>Box (PBR Painter)</em> and <em>Box (Blender)</em>, with <em>Seam blend</em> for box mapping). Tick <strong>Link to PBR texture mapping</strong> to use the layer's mapping instead, so the mask stays lined up with the layer's image textures. This is really useful when a PBR material comes with its own opacity image.</p>
+<h2 id="the-mask-stack">The Mask Stack</h2>
+<p>The masking system is itself a layered system. Just as you stack layers, you can stack as many masks as you like on a layer, and they are combined to give a single overall mask. Click <strong>Preview Stack</strong> to see the combined result.</p>
+<p>Each mask (other than the bottom one) has a <em>Blend</em> mode and <em>Fac</em>, which control how it combines with the masks below it. With <em>Mix</em>, a fac of 0 shows only the masks below, and a fac of 1 shows only this mask. You can use all of the same blend modes as for layers, such as <em>Multiply</em>.</p>
+<p>The second color ramp on each mask controls the final output of the whole stack. This lets you fine-tune the combined masks to give a very specific result. For example, a noise mask mixed with a gradient, with the stack's color ramp tightened, can apply a layer as a noisy pattern on only one side of your model.</p>
+<h2 id="managing-masks">Managing Masks</h2>
+<p>The buttons next to the mask list let you:</p>
+<ul>
+<li><strong>Add</strong> a new mask.</li>
+<li><strong>Duplicate</strong> the selected mask. The copy is independent of the original.</li>
+<li><strong>Import</strong> a mask from another layer or another PBR Painter material. Choose the material, the layer and the mask to import, or import the whole stack.</li>
+<li><strong>Merge</strong> the visible masks into one image (see below).</li>
+<li><strong>Remove</strong> the selected mask.</li>
+<li><strong>Move</strong> the selected mask up or down the stack.</li>
+</ul>
+<p>You can also hide a mask, which has the same effect as setting its opacity to zero.</p>
+<h2 id="baking-and-merging-masks">Baking and Merging Masks</h2>
+<p>Masks are generated by nodes on the fly, which can be slow with many masks, and some masks only work in Cycles. Baking a mask to an image solves both problems.</p>
+<ul>
+<li><strong>Bake to image texture:</strong> Bakes the selected mask to an image. Choose the resolution and margin (the margin around your UV islands, which you can generally leave as it is), and click <em>OK</em>. A new image texture mask is added with the result, and the original mask is hidden. If you're happy with the result, you can delete the original. If not, you can tweak it and bake again.</li>
+<li><strong>Merge Visible Masks:</strong> Does the same thing for the whole stack: everything visible is baked into a single image mask, and the original masks are hidden. This is great once you've finished your masks and want a single, efficient image that captures them all.</li>
+</ul>
+<p>For example, a <em>Rust (AO)</em> or <em>Edge Wear (Cycles)</em> smart mask will look different in Eevee than in Cycles. Once baked, it looks the same in both.</p>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="layering_intro.html" class="btn btn-neutral float-left" title="Introduction to Layered Texturing"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="channel_types.html" class="btn btn-neutral float-right" title="Introduction to Channels">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="channel_types.html" class="btn btn-neutral float-left" title="Introduction to Channels"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="texture_painting.html" class="btn btn-neutral float-right" title="Texture Painting">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -164,10 +257,10 @@ behind masking and also be able to implement masks into your own PBR Painter wor
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
-      <span><a href="layering_intro.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="channel_types.html" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="channel_types.html" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="texture_painting.html" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>

@@ -54,6 +54,24 @@
               <ul class="current">
                 <li class="toctree-l1 current"><a class="reference internal current" href="#">Overview of the Main UI</a>
     <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#the-main-pbr-painter-panel">The Main PBR Painter Panel</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#the-layers-tab">The Layers Tab</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#more-tools">More Tools</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-asset-browser-and-shader-editor">The Asset Browser and Shader Editor</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-left-hand-side">The Left-Hand Side</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-sidebar">The Sidebar</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-pbr-painter-pie-menu">The PBR Painter Pie Menu</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#customising-the-workspace">Customising the Workspace</a>
+    </li>
     </ul>
                 </li>
               </ul>
@@ -62,7 +80,11 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                <li class="toctree-l1"><a class="reference internal" href="layer_types.html">Layer Types</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="folders.html">Folders</a>
                 </li>
               </ul>
               <ul>
@@ -70,7 +92,15 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="texture_painting.html">Texture Painting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="multipainting.html">Multipainting</a>
                 </li>
               </ul>
               <ul>
@@ -78,7 +108,23 @@
                 </li>
               </ul>
               <ul>
+                <li class="toctree-l1"><a class="reference internal" href="udims.html">UDIMs</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="importing.html">Importing Materials, Layers and Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                </li>
+              </ul>
+              <ul>
                 <li class="toctree-l1"><a class="reference internal" href="baking.html">Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="advanced_baking.html">Advanced Baking</a>
                 </li>
               </ul>
               <ul>
@@ -121,12 +167,62 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="overview-of-the-main-ui">Overview of the Main UI</h1>
-<p>There is minimal written documentation to describe the PBR Painter UI, as it is best explained with a visual guide. </p>
-<p>Everythign you need to know about the main UI and panels in PBR Painter is explained here:</p>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/qHOG9rhVO8I?si=D2EXNvogoYZ8XnH6" 
-title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; 
-encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" 
-allowfullscreen></iframe>
+<p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/qHOG9rhVO8I?si=D2EXNvogoYZ8XnH6" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</p>
+
+<p>This page goes through where everything is in the PBR Painter workspace. It doesn't go into detail about each feature, as these are covered in their own pages, but it should help you find your way around.</p>
+<h2 id="the-main-pbr-painter-panel">The Main PBR Painter Panel</h2>
+<p>The panel on the right-hand side is the main PBR Painter panel, and this is where you'll spend most of your time. Along the top are three tabs:</p>
+<ul>
+<li><strong>Layers:</strong> Where you add and manage your layers and change their settings (channels, images, blend modes etc.).</li>
+<li><strong>UDIM:</strong> Where you work with UDIM tiles, if your model uses them. This is explained <a href="udims.html">here.</a></li>
+<li><strong>Baking:</strong> Everything to do with baking, including baking your layers, exporting your material and creating mesh maps. This is explained <a href="baking.html">here.</a></li>
+</ul>
+<h3 id="the-layers-tab">The Layers Tab</h3>
+<p>At the top of the Layers tab is the layer list, with a row of buttons above it:</p>
+<ul>
+<li><strong>Background Layer:</strong> Adjusts the background of your material (see <a href="getting_started.html#setting-up-a-material">Getting Started</a>).</li>
+<li><strong>Add Layer</strong> and <strong>Add Folder:</strong> Add a new layer or folder.</li>
+<li><strong>Change Folder:</strong> Moves the selected layer into a folder, or out of one.</li>
+<li><strong>Duplicate Layer/Folder:</strong> Makes a copy of the selected layer or folder.</li>
+<li><strong>Import:</strong> Imports a material, layer or folder from another material in the file (see <a href="importing.html">Importing</a>).</li>
+<li><strong>Remove Layer:</strong> Removes the selected layer.</li>
+</ul>
+<p>The arrows on the right of the list move the selected layer up and down the stack, and the <strong>...</strong> button opens <em>More Tools</em> (see below).</p>
+<p>Everything below the layer list belongs to the selected layer: its channels, blend modes, mapping and so on. This changes depending on the type of layer you have selected, and is explained in the <a href="layering_intro.html">layering</a> and <a href="channel_types.html">channel</a> pages.</p>
+<p>Below the layer settings are two more panels:</p>
+<ul>
+<li><strong>Other Channels:</strong> Turns on any channels for the selected layer other than the main ones (e.g. coat, sheen or subsurface).</li>
+<li><strong>Deleted Layers:</strong> Layers that you removed with <em>Store deleted layer</em> ticked. From here you can restore them, or delete them for good.</li>
+</ul>
+<p>If you select a material that is linked from another .blend file, a <strong>Make Material Local</strong> button will also appear. This makes the material, and all of its PBR Painter node groups, local to the current file so that you can edit it.</p>
+<h3 id="more-tools">More Tools</h3>
+<p>The <strong>...</strong> button next to the layer list opens a small window with a few extra tools:</p>
+<ul>
+<li><strong>View Mode:</strong> Choose to view the full <em>Material</em>, or a <em>Single Channel</em> (e.g. only the roughness) in the viewport. When viewing a single channel, you can choose to preview the active channel or a specific one.</li>
+<li><strong>Clean up:</strong> Buttons to delete all unused data blocks from the file, which can help to keep file sizes down after a lot of experimenting. Note that this deletes <em>everything</em> in the file that isn't being used, not just PBR Painter data, so use it with care.</li>
+</ul>
+<h2 id="the-asset-browser-and-shader-editor">The Asset Browser and Shader Editor</h2>
+<p>Along the bottom of the workspace is the asset browser (Blender 3.0+). This is where your saved PBR Painter materials, layers and masks will appear as you build up your material library. How to set this up is explained <a href="asset_browser.html">here.</a></p>
+<p>In earlier versions of Blender, where there is no asset browser, this area shows the shader editor instead, which is where the nodes for all of your layers are created.</p>
+<h2 id="the-left-hand-side">The Left-Hand Side</h2>
+<ul>
+<li><strong>Image editor (bottom left):</strong> Blender's standard image editor, useful for viewing the images you are painting on.</li>
+<li><strong>Brush settings (above the image editor):</strong> All of the settings you'll need while texture painting, such as the brush, brush texture, brush mask, stroke and falloff. These are explained <a href="texture_painting.html">here.</a></li>
+<li><strong>Outliner (top):</strong> Blender's standard outliner.</li>
+</ul>
+<h2 id="the-sidebar">The Sidebar</h2>
+<p>The sidebar (N-panel) in the 3D viewport has a <em>PBR Painter</em> tab, and what appears in it depends on what you have selected:</p>
+<ul>
+<li><strong>Masks:</strong> The masks for the selected layer (see <a href="layer_masks.html">Masks</a>).</li>
+<li><strong>Material Slots:</strong> The materials assigned to your model, so that you can quickly switch between them.</li>
+<li><strong>Layer ID Map:</strong> Adds an ID map to the selected layer (see <a href="id_maps.html">ID Maps</a>).</li>
+</ul>
+<h2 id="the-pbr-painter-pie-menu">The PBR Painter Pie Menu</h2>
+<p>PBR Painter also has a pie menu, which you can open in the 3D viewport with <strong>Shift + Alt + Right Click</strong>. You can choose which tools appear in it by clicking <strong>+/-</strong> in the pie menu itself. The available tools are Add Layer, Remove Layer, Duplicate Layer, Add Mask, Remove Mask, Duplicate Mask, Import Multiple Textures, Refresh Material, Background Layer and More Tools.</p>
+<h2 id="customising-the-workspace">Customising the Workspace</h2>
+<p>You can customise the workspace however you like, for example by moving the sidebar panels around or completely rearranging the layout. Just remember to save your startup file afterwards (File -&gt; Defaults -&gt; Save Startup File), otherwise you will lose your changes the next time you open Blender.</p>
               
             </div>
           </div><footer>

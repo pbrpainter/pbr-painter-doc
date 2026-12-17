@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>UDIMs - PBR Painter</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "UDIMs";
+        var mkdocs_page_input_path = "udims.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="index.html" class="icon icon-home"> PBR Painter
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="index.html">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="preferences.html">Addon Preferences</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="addon_UI.html">Overview of the Main UI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layering_intro.html">Introduction to Layered Texturing</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layer_types.html">Layer Types</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="folders.html">Folders</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="channel_types.html">Introduction to Channels</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="texture_painting.html">Texture Painting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="multipainting.html">Multipainting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="id_maps.html">ID Maps</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">UDIMs</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#setting-up-your-uvs">Setting Up Your UVs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-udim-tab">The UDIM Tab</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#adding-tiles">Adding tiles</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tile-settings">Tile settings</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#working-with-udims">Working with UDIMs</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#baking-with-udims">Baking with UDIMs</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="importing.html">Importing Materials, Layers and Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="baking.html">Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="advanced_baking.html">Advanced Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="hands_on_tutorials.html">Hands-On Tutorials</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="change_log.html">Changelog</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="final_note.html">A Final Note</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="old_tutorials.html">Old PBR Painter Tutorials</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">PBR Painter</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="index.html" class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">UDIMs</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="udims">UDIMs</h1>
+<p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/HgJnrU6ACUY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</p>
+
+<p>UDIMs let you spread your model's UVs across multiple image tiles, each with its own resolution. This means you can give the important parts of your model a high resolution, and the less important parts a lower one. This page explains how to use UDIMs in PBR Painter. It doesn't cover the fundamentals of UDIMs themselves, so if you're new to them, it's worth reading up on how UDIMs work in Blender first.</p>
+<h2 id="setting-up-your-uvs">Setting Up Your UVs</h2>
+<p>Before using UDIMs in PBR Painter, your UV map needs to be set up for UDIMs, with the different parts of your model on different tiles. For example, in the UV Editing workspace you could increase the number of tiles in the overlay settings, then select the UV islands of a part (<em>L</em>) and move them one tile to the right (<em>G</em>, <em>X</em>, <em>1</em>).</p>
+<p>Note that the UDIM convention is to fill tiles along X first, up to 10 tiles, and only then start a new row in Y. PBR Painter follows this convention, so make sure your UV map does too.</p>
+<p>Once your UVs are set up, everything else is done from PBR Painter.</p>
+<h2 id="the-udim-tab">The UDIM Tab</h2>
+<p>In the main PBR Painter panel, open the <strong>UDIM</strong> tab and tick <strong>Use UDIM workflow</strong>. This is where you set up the UDIM configuration for the material: how many tiles there are, and the resolution of each one. Everything in PBR Painter that creates an image (e.g. painted layers, new image textures and baking) then uses these settings.</p>
+<h3 id="adding-tiles">Adding tiles</h3>
+<p>The easiest way to set up your tiles is with one of these two buttons:</p>
+<ul>
+<li><strong>Get tile layout from UV map:</strong> Choose your UV map, and PBR Painter adds the right number of tiles automatically, based on where your UVs are.</li>
+<li><strong>Get tile layout from UDIM image:</strong> Choose an existing UDIM image, and PBR Painter adds the right tiles <em>and</em> gives each tile the resolution of that image. This is useful if you already have UDIM images that you want to match.</li>
+</ul>
+<p>You can also add and remove tiles manually with the buttons next to the tile list, and you can view the tiles either as a list or as a layout.</p>
+<h3 id="tile-settings">Tile settings</h3>
+<p>Select a tile to change its settings:</p>
+<ul>
+<li><strong>Name:</strong> For example <em>Head</em>, <em>Eyes</em> or <em>Ears</em>, to help you remember what's on each tile.</li>
+<li><strong>Resolution:</strong> The width and height of this tile's images, in pixels. Use the preset buttons, or type the sizes in.</li>
+</ul>
+<h2 id="working-with-udims">Working with UDIMs</h2>
+<p>With your UDIM configuration set up, you can work in PBR Painter as normal, and mostly forget that you're using UDIMs.</p>
+<ul>
+<li><strong>Painted layers and new images:</strong> When you add a painted layer, or create a new image, you can tick <em>Use UDIM resolution settings</em>. PBR Painter then creates a tiled UDIM image, with each tile at the resolution you set. Painting across tiles with different resolutions will show the difference.</li>
+<li><strong>Importing images:</strong> If you import a UDIM image (including with Multi Import), PBR Painter recognises it and sets it up as a UDIM image automatically.</li>
+<li><strong>PBR textures:</strong> Image textures that aren't UDIM images (e.g. a 4K brick texture) simply repeat across your UV tiles at their own resolution, regardless of your tile settings.</li>
+</ul>
+<h3 id="baking-with-udims">Baking with UDIMs</h3>
+<p>When you bake your material (see <a href="baking.html">Baking</a>), you can tick <em>Use UDIM resolution settings</em> again. The baked images are then created at the resolutions you set for each tile. This means you can build up a complex material using high resolution PBR textures, then bake the end result to match your UDIM setup.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="id_maps.html" class="btn btn-neutral float-left" title="ID Maps"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="importing.html" class="btn btn-neutral float-right" title="Importing Materials, Layers and Masks">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="id_maps.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="importing.html" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

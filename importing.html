@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>Importing Materials, Layers and Masks - PBR Painter</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Importing Materials, Layers and Masks";
+        var mkdocs_page_input_path = "importing.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="index.html" class="icon icon-home"> PBR Painter
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="index.html">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="preferences.html">Addon Preferences</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="addon_UI.html">Overview of the Main UI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layering_intro.html">Introduction to Layered Texturing</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layer_types.html">Layer Types</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="folders.html">Folders</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="channel_types.html">Introduction to Channels</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="texture_painting.html">Texture Painting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="multipainting.html">Multipainting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="id_maps.html">ID Maps</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="udims.html">UDIMs</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Importing Materials, Layers and Masks</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#importing-layers-and-materials">Importing Layers and Materials</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#layers-and-folders">Layers and folders</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#principled-bsdf-materials">Principled BSDF materials</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#image-textures">Image textures</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#using-an-existing-material-as-the-background">Using an existing material as the background</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#importing-masks">Importing Masks</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#linked-materials">Linked Materials</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="baking.html">Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="advanced_baking.html">Advanced Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="hands_on_tutorials.html">Hands-On Tutorials</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="change_log.html">Changelog</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="final_note.html">A Final Note</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="old_tutorials.html">Old PBR Painter Tutorials</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">PBR Painter</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="index.html" class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Importing Materials, Layers and Masks</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="importing-materials-layers-and-masks">Importing Materials, Layers and Masks</h1>
+<p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/Ron28OL2EkA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</p>
+
+<p>PBR Painter's import tools let you reuse your work, so you don't have to recreate the same effect every time. You can import layers, folders, whole materials and masks from other materials. This page covers importing from materials in the current .blend file. Importing from your asset library works the same way, and is explained <a href="asset_browser.html">here.</a></p>
+<h2 id="importing-layers-and-materials">Importing Layers and Materials</h2>
+<p>Click <strong>Import</strong> above the layer list and choose the <em>Import Type</em>:</p>
+<ul>
+<li><strong>PBR Painter Layer(s):</strong> Imports layers from another PBR Painter material. Choose the material, then a single layer or all of its layers.</li>
+<li><strong>PBR Painter Folder:</strong> Imports a folder, with all of its layers, from another PBR Painter material. Choose a single folder or all folders.</li>
+<li><strong>Principled BSDF Material:</strong> Imports any material as a layer, as long as it feeds into a single Principled BSDF.</li>
+<li><strong>Image Textures:</strong> Pulls the image textures out of a material and puts them into a standard PBR Painter layer.</li>
+</ul>
+<p>You can also choose which <em>Folder</em> to import into.</p>
+<h3 id="layers-and-folders">Layers and folders</h3>
+<p>Imported layers and folders are copies, so you can change them freely without affecting the original material. Their masks come with them.</p>
+<h3 id="principled-bsdf-materials">Principled BSDF materials</h3>
+<p>This imports a material's whole node setup, whatever it contains, as long as everything feeds into a single Principled BSDF. This is because all PBR Painter layers feed into a single Principled BSDF, so the imported material has to follow the same format.</p>
+<p>The material is imported as a <a href="layer_types.html#custom-nodes-layers">custom nodes layer</a>, with all of its nodes and settings (e.g. its metallic and roughness values) copied across. You can then mask it like any other layer.</p>
+<h3 id="image-textures">Image textures</h3>
+<p>Many PBR materials in Blender are simply a set of image textures (color, roughness, normal etc.) feeding into a Principled BSDF. Instead of importing all of the nodes, this import finds the image textures in the material and assigns them to the channels of a new standard layer.</p>
+<p>The advantage of this over importing the nodes is that you get the full PBR Painter UI for the layer: you can adjust the images, apply color corrections and change the mapping, including PBR Painter's own box mapping, which lets you rotate the textures in X, Y and Z.</p>
+<h3 id="using-an-existing-material-as-the-background">Using an existing material as the background</h3>
+<p>As an alternative to importing a material, you can start with it. Select the material and click <strong>Setup material for PBR Painter</strong>, then tick <em>Use Custom Background</em> (optionally with <em>Backup Material</em>). The material is then used as the background of your PBR Painter material, as a custom nodes layer (see <a href="getting_started.html#setting-up-a-material">Getting Started</a>).</p>
+<h2 id="importing-masks">Importing Masks</h2>
+<p>Masks are imported in much the same way. In the <em>Masks</em> panel, click <strong>Import a mask</strong> (or the import button next to the mask list). Choose the material and layer to import from, then choose a single mask or the whole mask stack.</p>
+<p>When importing a whole stack, you can also tick <em>Copy stack color ramp</em> to bring across the color ramp that controls the output of the whole stack (see <a href="layer_masks.html#the-mask-stack">Masks</a>).</p>
+<h2 id="linked-materials">Linked Materials</h2>
+<p>If you select a material that is linked from another .blend file, PBR Painter can't edit it until it's local. Click <strong>Make Material Local</strong> to make the material, and all of its PBR Painter node groups, local to the current file.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="udims.html" class="btn btn-neutral float-left" title="UDIMs"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="asset_browser.html" class="btn btn-neutral float-right" title="Using the Asset Browser">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="udims.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="asset_browser.html" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
