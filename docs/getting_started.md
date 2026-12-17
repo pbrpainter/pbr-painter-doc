@@ -12,9 +12,9 @@ When you purchase PBR Painter, you will have access to two .zip files that conta
 
 *************
 
-**IMPORTANT:** If you are using Blender 4.2+, install the addon using **pbrpainter-X.X.X.zip** (where X.X.X is the version number).
+**IMPORTANT:** If you are using Blender 4.2+, install the addon using **pbrpainter-3.4.9.zip**.
 
-For earlier versions of Blender (2.93 to 4.1), you will need to use **__legacy__pbrpainter-X.X.X.zip,** otherwise it will not install.
+For earlier versions of Blender (2.93 to 4.1), you will need to use **__legacy__pbrpainter-3.4.9.zip,** otherwise it will not install.
 
 *************
 
