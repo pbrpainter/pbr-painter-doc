@@ -2,7 +2,7 @@
 
 PBR Painter uses a layer-based system to allow you to build complex and realistic materials. This system uses Blender's shader nodes under-the-hood, generating complex node setups automatically. However, the general concepts are intuitive and easy to grasp. This documentation explains these concepts, both generally and specific to PBR Painter, to help you understand and utilise the layering system effectively.
 
-The documentation below is intended to get your started with layered texturing, both generally and specific to PBR Painter. Along with the videos, it provides a solid foundation for using PBR Painter. However, it is strongly recommended that you also check out the [hands on tutorials](./hands_on_tutorials.md), which show how to actually apply these concepts to texture your models. 
+The documentation below is intended to get you started with layered texturing, both generally and specific to PBR Painter. Along with the videos, it provides a solid foundation for using PBR Painter. However, it is strongly recommended that you also check out the [hands on tutorials](./hands_on_tutorials.md), which show how to actually apply these concepts to texture your models. 
 
 ## General Concepts of Layered Texturing
 

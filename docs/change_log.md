@@ -61,7 +61,7 @@ The below shows the _major_ changes made to the addon over previous versions. No
 	- Various baking bug fixes
 	- Added 32-bit float option for mask baking
 	- Ported to Blender 4.4 with multipainting fix
-	- Implemented automated automated high-poly baking to low-poly model
+	- Implemented automated high-poly baking to low-poly model
 
 - __v3.2.1:__
 	- Minor UI bug fixes
@@ -214,7 +214,7 @@ The below shows the _major_ changes made to the addon over previous versions. No
 	- Added vertex color option for ID maps
 	- Added new "View Mode" option, accessible via the three dots button next to the layer stack. You can now select either Material (which is the standard view) or Single Channel. 
 	- Added vertex color as an option for ID map, with the Fill Selected Faces feature. This will fill the selected faces with the vertex color that is selected (very useful for quickly creating ID maps for materials).
-	- Addded the option to create an Exportable Material when baking. This will setup a new material (or use a material from a dropdown menu) with the baked textures, ready to export
+	- Added the option to create an Exportable Material when baking. This will setup a new material (or use a material from a dropdown menu) with the baked textures, ready to export
 
 - __v2.2:__
 	- Improved addon performance by automatically cleaning up unused images and node groups associated with deleted layers
