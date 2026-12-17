@@ -47,8 +47,8 @@ All other preferences are explained [here.](./preferences.md)
 Every PBR Painter material starts in the same way. Select your object, give it a material (or select an existing one), then click **Setup material for PBR Painter** in the PBR Painter panel. You will be given a few options before the material is set up:
 
 - **Set Fake User:** Sets a fake user on the material, the general Blender concept of keeping a material saved even when it isn't assigned to any object. This is recommended to avoid losing your work.
-- **Backup Material:** If your material already has nodes set up, this saves a copy of it before PBR Painter makes any changes.
-- **Use Custom Background:** Uses your existing material as the *background*, which acts as the bottom layer that you then build upon within PBR Painter. If this is off, a Principled BSDF is used as the background.
+- **Backup current material:** If your material already has nodes set up, this saves a copy of it before PBR Painter makes any changes.
+- **Use current material as background:** Uses your existing material as the *background*, which acts as the bottom layer that you then build upon within PBR Painter. This option is only shown if your material uses a Principled BSDF. If it is off, a new Principled BSDF is used as the background.
 
 Click *OK* and the material is ready for you to add layers. Nothing will appear to have changed yet, as there are no layers, but the background is now linked to the PBR Painter UI. This means you can adjust the background's color, roughness and all other settings directly from PBR Painter, without needing to open the shader editor at all.
 
@@ -58,9 +58,10 @@ Note that if the material doesn't use nodes, PBR Painter will turn on *Use Nodes
 
 For Blender 4.2+, simply install the new version once downloaded, in the normal way (as above).
 
-For earlier Blender versions, if you already have an old version of PBR Painter installed and wish to update to a new version, please follow the following steps:
-<p><li> 1. Completely uninstall the old version from Blender. </li>
-<li> 2. Install the new version as per normal. </li>
-<li> 3. Close and restart Blender to ensure any cached files are cleared. </li></p>
+For earlier Blender versions, if you already have an old version of PBR Painter installed and wish to update to a new version, please follow these steps:
+
+1. Completely uninstall the old version from Blender.
+2. Install the new version as per normal.
+3. Close and restart Blender to ensure any cached files are cleared.
 
 Your addon preferences are kept when you update, so you won't need to set them up again. Materials made with PBR Painter 1 or 2 will show an **Update material** button when you select them. Clicking this converts the material to work with the new version.

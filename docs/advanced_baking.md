@@ -4,7 +4,7 @@
 <iframe width="560" height="315" src="https://www.youtube.com/embed/MsO4jEq8otU?si=2wPAHqTspNi-SktH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </p>
 
-This page covers the more advanced parts of baking in PBR Painter: custom texture filenames, channel packing and baking from a high poly model. It follows on from the [Baking](./baking.md) page, so I recommend reading that one first. Mesh maps, which are also covered in the video above, are explained [here.](./baking.md#mesh-maps)
+This page covers the more advanced parts of baking in PBR Painter: custom texture filenames, channel packing and baking from a high poly model. It follows on from the [Baking](./baking.md) page, so it's worth reading that one first. Mesh maps, which are also covered in the video above, are explained [here.](./baking.md#mesh-maps)
 
 ## Custom Texture Filenames
 

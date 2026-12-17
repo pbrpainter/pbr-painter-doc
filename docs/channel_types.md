@@ -54,7 +54,7 @@ The mapping is set for the whole layer, so all of a layer's image textures (and 
 
 ### Multi Import
 
-Setting up each channel one at a time can be slow, especially if you have a large library of PBR textures. Instead, click **Multi Import** (next to the layer list) and select all of the images for a material at once. PBR Painter will turn on the right channels, set them to Image Texture and assign each image based on its filename. For example, *wood_basecolor.png* goes into Base Color, *wood_roughness.png* into Roughness and *wood_normal.png* into Normal. It will also pick up ambient occlusion and height images.
+Setting up each channel one at a time can be slow, especially if you have a large library of PBR textures. Instead, click **Multi Import** (below the layer list) and select all of the images for a material at once. PBR Painter will turn on the right channels, set them to Image Texture and assign each image based on its filename. For example, *wood_basecolor.png* goes into Base Color, *wood_roughness.png* into Roughness and *wood_normal.png* into Normal. It will also pick up ambient occlusion and height images.
 
 A few things to note:
 
@@ -63,7 +63,7 @@ A few things to note:
 - A *bump* image is imported into Normal with *Bump map* ticked.
 - Height images can look extreme at first, so you may need to reduce the displacement scale, or not use the height image at all.
 
-If your PBR material also comes with an opacity (or alpha) image, you can add it as an *Image Texture* mask and tick *Link to PBR texture mapping*, so the mask stays lined up with the layer's textures (see [Masks](./layer_masks.md)).
+If your PBR material also comes with an opacity (or alpha) image, include it too. PBR Painter adds it as an *Image Texture* mask, with *Link to PBR texture mapping* ticked, so the mask stays lined up with the layer's textures (see [Masks](./layer_masks.md#image-texture-masks)).
 
 ## Procedural
 

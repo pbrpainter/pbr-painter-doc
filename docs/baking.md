@@ -55,7 +55,7 @@ Masks can be baked to images too, either one at a time with **Bake to image text
 
 ## Mesh Maps
 
-Mesh maps are covered in the [Advanced Baking](./advanced_baking.md) video. They are images that describe different properties of your mesh: *Position*, *Normal*, *Bevel*, *True Normal*, *Tangent*, *Pointiness* and *Ambient Occlusion*. You can bake any of these in advance, and PBR Painter will use them instead of generating the same information with nodes. This speeds things up, and also means that masks which would normally need Cycles (e.g. pointiness or ambient occlusion) also work in Eevee.
+Mesh maps are shown in the video on the [Advanced Baking](./advanced_baking.md) page. They are images that describe different properties of your mesh: *Position*, *Normal*, *Bevel*, *True Normal*, *Tangent*, *Pointiness* and *Ambient Occlusion*. You can bake any of these in advance, and PBR Painter will use them instead of generating the same information with nodes. This speeds things up, and also means that masks which would normally need Cycles (e.g. pointiness or ambient occlusion) also work in Eevee.
 
 To bake mesh maps, open *Mesh Maps*, set the resolution, margin, samples and UV map, tick the maps you want, and click **Bake selected mesh maps!**. Some maps have their own settings, such as the *Bevel Samples* and radius for Bevel, or the *Distance*, *AO Samples* and *Local AO* for Ambient Occlusion. You can also import an existing image as a mesh map, using the folder icon next to it.
 

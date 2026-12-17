@@ -35,9 +35,9 @@ There are three other general PBR Painter settings:
 
 ### Image saving preferences
 
-These preferences control how images within PBR Painter are saved, allowing for more optimised workflows that do not need to be setup for each individual project file.
+These preferences control how images within PBR Painter are saved, allowing for more optimised workflows that do not need to be set up for each individual project file.
 
-- *Autosave images:* Controls whether images within PBR Painter materials are saved automatically. If on, you will also be opted to specify a *Time between saves* in minutes, controlling the autosave frequency.
+- *Autosave images:* Controls whether images within PBR Painter materials are saved automatically. If on, you will also be asked to specify a *Time between saves* in minutes, controlling the autosave frequency.
 - *Use relative paths:* Controls whether to use relative (versus absolute) paths for images within PBR Painter materials.
 - *Save Method:* Controls how images are saved, either **Pack** or **Save Externally**. If saving externally by default you will be given additional preferences:
     - *Directory type:* Controls whether to use a subdirectory of the current blend file, or an absolute directory. If subdirectory is used, you will also be asked to specify the subdirectory name (*PBRPainterImages* by default).

@@ -27,6 +27,8 @@ At the top of the Layers tab is the layer list, with a row of buttons above it:
 
 The arrows on the right of the list move the selected layer up and down the stack, and the **...** button opens *More Tools* (see below).
 
+Below the list are two more buttons: **Multi Import**, which sets up a layer from a whole set of PBR textures at once (see [here](./channel_types.md#multi-import)), and **Save Images**, which saves all of the images you have changed.
+
 Everything below the layer list belongs to the selected layer: its channels, blend modes, mapping and so on. This changes depending on the type of layer you have selected, and is explained in the [layering](./layering_intro.md) and [channel](./channel_types.md) pages.
 
 Below the layer settings are two more panels:

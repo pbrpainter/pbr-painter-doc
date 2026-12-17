@@ -68,7 +68,7 @@ The buttons next to the mask list let you:
 - **Remove** the selected mask.
 - **Move** the selected mask up or down the stack.
 
-You can also hide a mask, which has the same effect as setting its opacity to zero.
+You can also hide a mask, which turns it off without removing it.
 
 ## Baking and Merging Masks
 

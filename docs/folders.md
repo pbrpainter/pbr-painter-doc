@@ -4,7 +4,7 @@
 <iframe width="560" height="315" src="https://www.youtube.com/embed/hi6Mux5y3jM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </p>
 
-Folders were added in PBR Painter 3, and they're a really useful way of organising your layers into groups. They also let you do more interesting things, like adding masks to a whole group of layers at once, or assigning a group of layers to the same ID map colour. I'd recommend using folders for pretty much every material, unless it's extremely simple with only one or two layers.
+Folders were added in PBR Painter 3, and they're a really useful way of organising your layers into groups. They also let you do more interesting things, like adding masks to a whole group of layers at once, or assigning a group of layers to the same ID map colour. It is recommended that you use folders for almost every material, unless it's very simple with only one or two layers.
 
 ## Adding a Folder
 

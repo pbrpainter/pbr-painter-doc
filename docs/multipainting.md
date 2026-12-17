@@ -4,11 +4,11 @@
 <iframe width="560" height="315" src="https://www.youtube.com/embed/M9lVxz35EXs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </p>
 
-Multipainting was added in PBR Painter 3, and it's a real highlight of the addon, because it's something you simply can't do in Blender on its own. Multipainting lets you projection paint multiple channels at the same time. This means you can paint decals that have multiple channels (color, roughness, normal etc.), or paint over the seams in your UV mapped PBR textures.
+Multipainting was added in PBR Painter 3, and it's a real highlight of the addon, because it's something you simply can't do in Blender on its own. Multipainting lets you paint multiple channels at the same time, by projecting a PBR material onto your model. This means you can paint decals that have multiple channels (color, roughness, normal etc.), or paint over the seams in your UV mapped PBR textures.
 
 ## Multipaint Layers
 
-Multipainting is done with a **Multipaint** layer, which you choose as the *Layer Type* when adding a layer (see [Layer Types](./layer_types.md)). Multipainting is only possible on a multipaint layer, and multipainting is the only thing a multipaint layer does, so whenever you want to multipaint, you add a multipaint layer.
+Multipainting is done with a **Multipaint** layer, which you choose as the *Layer Type* when adding a layer (see [Layer Types](./layer_types.md)). Whenever you want to multipaint, add a new multipaint layer.
 
 The layer shows the multipaint keybinding at the top of its settings: **Ctrl + Shift + Left Click**, used in texture paint mode.
 
@@ -32,6 +32,8 @@ You can set up each channel by hand, but almost always you'll want to use **Mult
 
 PBR Painter then turns on the right channels, creates an empty target image for each one, loads each texture as its brush image and sets up the brush ready to paint.
 
+As with any image texture, if a target image was imported from a file, PBR Painter shows the paint warning before you paint on it, so you don't overwrite the original file (see [here](./channel_types.md#painting-on-images)).
+
 ## Painting
 
 The brush texture is set to *Stencil* mapping by default, so line it up on your model where you want to paint (you can change the mapping to something else, such as *Random*, if you'd prefer). Then hold **Ctrl + Shift** and **Left Click** to paint.
@@ -46,7 +48,7 @@ The *Primary channel* dropdown chooses which channel is painted first, while you
 
 To remove painted areas, use **Erase Alpha** in the brush settings and paint with Ctrl + Shift + Left Click as before. PBR Painter turns off the brush texture while erasing, as you don't normally need it, and turns it back on when you return to painting. You can also blur, soften and smear in the same way, and every channel is affected at once.
 
-Note that there may be a very slight delay (a fraction of a second) at the start of each stroke. For now, it helps to hold the brush still for a split second at the start of each stroke, then move smoothly after that.
+Note that there may be a very slight delay (a fraction of a second) at the start of each stroke. It helps to hold the brush still for a split second at the start of each stroke, then move smoothly after that.
 
 ## Painting Decals
 
