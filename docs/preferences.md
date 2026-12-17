@@ -8,6 +8,10 @@ The addon preferences contain all of the global PBR Painter preferences and sett
 
 ## General
 
+### Loading the Workspace
+
+The first time you install PBR Painter, the preferences show a **Load PBR Painter workspace** button. If you are using a workspace from an older version, you will instead see *You are using an outdated workspace!* and an **Update PBR Painter workspace** button. Remember to save your startup file afterwards (see [Getting Started](./getting_started.md#loading-the-pbr-painter-workspace)).
+
 ### Check for Updates
 
 This button does a quick check to see if you're using the latest version of PBR Painter. Note that it requires an internet connection, and in Blender 4.2+ it also requires *Allow Online Access* to be switched on in Blender's preferences (Preferences -> System -> Network). If a later version is found, you'll be provided with links to your marketplace of choice (Superhive (formerly Blender Market) or Gumroad).
@@ -24,7 +28,7 @@ There are three other general PBR Painter settings:
 
 - **Hide PBR Painter UI in other workspaces:** This option, on by default, hides the PBR Painter UI from the Properties -> Tools panel within all workspaces other than the dedicated PBR Painter workspace. Note this is independent from the Show UI in sidebar option.
 
-- **Auto-refreh materials:** This dropdown controls how materials are auto-refreshed after any updates. This is intended to reduce constant updating which can be computationally heavy, especially when using Eevee. There are three possible options:
+- **Auto-refresh materials:** This dropdown controls how materials are auto-refreshed after any updates. This is intended to reduce constant updating which can be computationally heavy, especially when using Eevee. There are three possible options:
     - *Cycles only (default):* Only auto-refreshes in Cycles, reducing computational load in Eevee.
     - *Never:* Never auto-refresh, meaning that you will need to actively refresh the material after any updates, regardless of render engine. Note that this can be switched on/off for each specific material.
     - *Always:* Always refreshes materials after every change. This can be computationally demanding but removes the requirement for the user to manually refresh.
@@ -42,4 +46,8 @@ These preferences control how images within PBR Painter are saved, allowing for 
 
 ### Texture tags
 
-Texture tags are strings that are used to identify images associated with different channels in your material when importing multiple textures (multi-import). You can specify unlimited tags for each channel, separated with semicolons (;).
+Texture tags are strings that are used to identify images associated with different channels in your material when importing multiple textures (multi-import). You can specify unlimited tags for each channel, separated with semicolons (;). Note that images matching the *Opacity* tags are imported as a mask, which is how opacity images are used when [multipainting](./multipainting.md#painting-decals) decals.
+
+### Pie menu
+
+The tools in the PBR Painter pie menu (*Shift + Alt + Right Click* in the 3D viewport) are also saved in the addon preferences. You choose them by clicking **+/-** in the pie menu itself (see [here](./addon_UI.md#the-pbr-painter-pie-menu)).

@@ -5,11 +5,18 @@ nav:
    - preferences.md
    - addon_UI.md
    - layering_intro.md
-   - layer_masks.md
+   - layer_types.md
+   - folders.md
    - channel_types.md
-   - asset_browser.md
+   - layer_masks.md
+   - texture_painting.md
+   - multipainting.md
    - id_maps.md
+   - udims.md
+   - importing.md
+   - asset_browser.md
    - baking.md
+   - advanced_baking.md
    - hands_on_tutorials.md
    - change_log.md
    - final_note.md

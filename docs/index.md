@@ -4,8 +4,7 @@
 
 This documentation provides an overview on how to use PBR Painter v3 for Blender (v2.93, v3.0, v3.1, v3.2, v3.3, v3.4, v3.5, v3.6, v4.0, v4.1, v4.2, v4.3, v4.4, v4.5, v5.0, v5.1, v5.2 and v5.3).
 
-PBR Painter documentation is supported by videos throughout. This means that you can use this documentation to navigate
-to different topics, wherein you will find written documentation as well as any relevant video tutorials.
+Each page of this documentation covers a topic in full, so you can learn everything you need from the written documentation alone. Most pages also have the relevant video tutorial at the top, if you prefer to watch, or want to see things in action.
 
 ## Where to Get PBR Painter
 
