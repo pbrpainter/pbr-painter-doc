@@ -2,16 +2,32 @@
 _Please note that by purchasing PBR Painter you will have access to every update that is released, for no extra cost._
 
 The below shows the _major_ changes made to the addon over previous versions. Note that not all _minor_ changes are mentioned.
+
+- __v3.4.9:__
+	- Port to Blender 5.3 (maintaining compatibility with earlier Blender versions)
+	- Added option to organize saved images into a subfolder named after the blend file
+	- Added the paint warning to multipaint layers, so saved image files aren't painted over
+	- Added a warning when merging layers if any channels used by the material aren't selected for baking (they would be lost)
+	- Fixed several multipainting bugs, mostly in Blender 4.3+ (setting brush images, each channel painting with its own image, images painting black or tinted, and images going missing after reopening)
+	- Fixed the brush settings in Blender 4.3+ (they now use Blender's brush asset selector)
+	- Fixed several baking and merging bugs, mostly with channel packing and emission in Blender 4+, and baked images being affected by color management
+	- Fixed several masking bugs (opacity masks from multi-texture import, seam blending on image texture masks and GizMap's Add Depth Mask)
+	- Fixed several bugs with the paint warning's Make copy option
+	- Check for updates now respects Blender's Allow Online Access setting
+	- Several minor bug fixes
+
 - __v3.4.8:__
 	- Added a check for non-local datablocks and a trigger to make material and nested datablocks local
+
 - __v3.4.7:__
 	- Fixed a bug sometimes causing an error when using background material on setup
-	Fixed a bug with multi-texture import when channel name within filename
-	Fixed a bug with single material bake on multi-material object
-	Fixed a bug when importing non-local materials
+	- Fixed a bug with multi-texture import when channel name within filename
+	- Fixed a bug with single material bake on multi-material object
+	- Fixed a bug when importing non-local materials
+
 - __v3.4.6:__
 	- Fixed UI bug when painting vertex color ID map using unified paint settings
-	
+
 - __v3.4.5:__
 	- Added option to change ID map image color space
 

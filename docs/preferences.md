@@ -4,13 +4,13 @@
 <iframe width="560" height="315" src="https://www.youtube.com/embed/H_rOdtkc1Yo?si=Ulj7oOo2bJ6C9rjq" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </p>
 
-The addon preferences contain all of the global PBR Painter preferences and settings that are applied across your projects/files. 
+The addon preferences contain all of the global PBR Painter preferences and settings that are applied across your projects/files. These are saved in your Blender config folder, so they are kept when you update or reinstall the addon.
 
 ## General
 
 ### Check for Updates
 
-This button does a quick check to see if you're using the latest version of PBR Painter. Note that it requires an internet connection. If a later version is found, you'll be provided with links to your marketplace of choice (Superhive (formely Blender Market), Flipped Normals or Gumroad).
+This button does a quick check to see if you're using the latest version of PBR Painter. Note that it requires an internet connection, and in Blender 4.2+ it also requires *Allow Online Access* to be switched on in Blender's preferences (Preferences -> System -> Network). If a later version is found, you'll be provided with links to your marketplace of choice (Superhive (formerly Blender Market) or Gumroad).
 
 ### Assets Directory
 
@@ -37,7 +37,8 @@ These preferences control how images within PBR Painter are saved, allowing for 
 - *Use relative paths:* Controls whether to use relative (versus absolute) paths for images within PBR Painter materials.
 - *Save Method:* Controls how images are saved, either **Pack** or **Save Externally**. If saving externally by default you will be given additional preferences:
     - *Directory type:* Controls whether to use a subdirectory of the current blend file, or an absolute directory. If subdirectory is used, you will also be asked to specify the subdirectory name (*PBRPainterImages* by default).
-    - *Format, Color, Color Depth & Compression:* Format and color settings to use for saved images.
+    - *Organize by blend file:* If on (default), images are saved into a further folder named after the blend file, e.g. *PBRPainterImages/my_scene/*. This keeps the images from different blend files separate when they share the same directory.
+    - *Format, Color, Color Depth, Compression & Quality:* Format and color settings to use for saved images. Color depth is only shown for formats that support it, compression for PNG and TIFF, and quality for JPEG.
 
 ### Texture tags
 
