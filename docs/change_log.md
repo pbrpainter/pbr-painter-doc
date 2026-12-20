@@ -3,6 +3,18 @@ _Please note that by purchasing PBR Painter you will have access to every update
 
 The below shows the _major_ changes made to the addon over previous versions. Note that not all _minor_ changes are mentioned.
 
+- __v3.4.10:__
+	- Fixed normal maps shading wrongly on layers that use a UV map other than the object's render UV map (in existing files, choose the layer's UV map again)
+	- Fixed the exportable material showing its textures wrongly when they were baked to a UV map other than the object's render UV map
+	- Fixed a crash when duplicating layers or folders
+	- Fixed auto-refresh and painting with Eevee in Blender 4.2 to 4.5
+	- Fixed layers, masks or normal maps disappearing until Refresh Material after some changes, while the material isn't auto-refreshing
+	- Fixed Refresh Material switching painting from a channel to the layer's mask
+	- Fixed the material no longer updating when a layer's node group has been deleted from the file (the layer list now says to remove that layer)
+	- Fixed the backup material made by Merge Visible or Update Material changing along with the original material
+	- Fixed PBR Painter still saying an update is available after updating it
+	- Several minor bug fixes
+
 - __v3.4.9:__
 	- Port to Blender 5.3 (maintaining compatibility with earlier Blender versions)
 	- Added option to organize saved images into a subfolder named after the blend file
