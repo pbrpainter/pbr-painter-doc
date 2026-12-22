@@ -3,6 +3,15 @@ _Please note that by purchasing PBR Painter you will have access to every update
 
 The below shows the _major_ changes made to the addon over previous versions. Note that not all _minor_ changes are mentioned.
 
+- __v3.4.11:__
+	- Added a warning when a material was saved with a newer version of PBR Painter (parts of it may not work), with links to update
+	- Fixed several masking bugs (a mask no longer applying after hiding another mask, other layers' masks getting mixed up after baking a mesh map, Position Threshold masks with a Position mesh map, and an error importing an opacity mask from Multi Import into a layer with no image texture)
+	- Fixed normal maps baked to a UV map other than the object's render UV map coming out wrong, and the bake leaving that UV map active
+	- Fixed several bugs restoring folders from Deleted Layers (their layers coming back in reverse order, and folders with the same name as another folder), and a restored GizMap Decal layer losing its decal's placement
+	- Fixed the Rust, Chipped Paint, Puddles and Condensation smart masks not working in Blender 2.93 to 3.3
+	- Fixed a layer's masks no longer working in a material made in Blender 2.93 to 3.3, after opening it in Blender 3.4 or later and refreshing it or changing a mask
+	- Fixed the ID Map panel in Blender 5.3 missing its paint color, Fill Selected Faces and ID colors for vertex color ID maps, until Vertex Paint had been used in the file
+
 - __v3.4.10:__
 	- Fixed normal maps shading wrongly on layers that use a UV map other than the object's render UV map (in existing files, choose the layer's UV map again)
 	- Fixed the exportable material showing its textures wrongly when they were baked to a UV map other than the object's render UV map
