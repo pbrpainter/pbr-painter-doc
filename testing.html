@@ -140,6 +140,8 @@
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#bevel">Bevel</a>
     </li>
+    <li class="toctree-l3"><a class="reference internal" href="#faster-editing">Faster Editing</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#other-changes-to-try">Other Changes to Try</a>
     </li>
         </ul>
@@ -271,12 +273,21 @@
 <p><img alt="A Normal channel set to Bevel" src="img/bevel.png" /></p>
 <p>The bevel works like any other Normal channel, so where the layer appears, it replaces the normals of the layers below it, unless you tick <em>Combine Normals</em> to combine them.</p>
 <p>Blender's bevel only works in Cycles, so in Eevee you'll see a note saying <em>Bevel only shows in Cycles, until you bake it</em>. To see it in Eevee too, click <strong>Bake Bevel</strong>, which bakes the bevel to an image texture, using the image size and UV map set in the <em>Baking</em> tab. If the baked bevel looks noisy, increase the <em>Bake Samples</em> next to the button (this is the same setting as in the <em>Baking</em> tab). Once it's baked, PBR Painter uses the baked image instead, and a <em>Use Baked Bevel</em> option appears, so you can switch back to the live bevel at any time. If you change the bevel's settings after baking, click <em>Bake Bevel Again</em> to update the image. Note that Bake Bevel doesn't work with UDIM tiles yet.</p>
+<h3 id="faster-editing">Faster Editing</h3>
+<p>Editing and updating materials is now much, much faster, <strong>up to 90x faster</strong> in my tests. Previously, almost every change (enabling a channel, hiding or moving a layer, changing the mapping etc.) rebuilt large parts of the material's node setup, sometimes many times over for a single change. Now each change updates the layer stack just once, and only changes the node links that actually need to change. There's nothing you need to do to use it, it just works.</p>
+<p>For example, comparing v3.4.11 with the experimental build on a material with 40 layers:</p>
+<ul>
+<li><strong>Refresh Material:</strong> With auto-refresh off (the default in Eevee), the first Refresh Material after building the layer stack went from 19 seconds to 0.2 seconds (90x faster), and refreshing it again after that went from 1.4 seconds to 0.03 seconds (over 40x faster).</li>
+<li><strong>Enabling a channel:</strong> Went from 0.65 seconds to 0.03 seconds (24x faster).</li>
+<li><strong>Changing the mapping type:</strong> 16x faster.</li>
+<li><strong>Hiding, moving or removing a layer:</strong> Around 8x faster.</li>
+</ul>
+<p>The bigger the material, the bigger the difference, and layers inside <a href="folders.html">folders</a> benefit even more (e.g. changing the mapping type of a layer inside a folder is 26x faster). Note that these timings are for PBR Painter's own updates. Eevee may still pause briefly to compile shaders after some changes, but that's Blender itself rather than PBR Painter. If anything feels slower than before, please let me know!</p>
 <h3 id="other-changes-to-try">Other Changes to Try</h3>
-<p>There are also a few smaller changes that are worth trying out:</p>
+<p>There are also a couple of smaller changes that are worth trying out:</p>
 <ul>
 <li><strong>Normal preview:</strong> When you preview a Normal channel, you can now choose how it's shown. <em>Normal Map</em> (the default) shows the normal map that baking would give you, using the bake's UV map and normal format (OpenGL or DirectX), while <em>World Space</em> shows the old view, which is the direction each normal points in the scene.</li>
 <li><strong>Alpha for baked masks:</strong> When baking a mask, merging masks or baking an ID map, there's a new <em>Alpha</em> option, which gives the baked image an alpha channel, so that anything that isn't baked stays transparent.</li>
-<li><strong>Faster editing:</strong> Editing should be much faster, especially with large layer stacks and folders. If anything feels slower than before, please let me know!</li>
 </ul>
 <h2 id="whats-new">What's New</h2>
 <p>Everything new in v3.5.0 alpha 9, compared to the current release (v3.4.11):</p>
