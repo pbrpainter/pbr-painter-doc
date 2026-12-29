@@ -33,6 +33,28 @@ The rest of this documentation describes the current release, v3.4.11. Pages for
 
 If something doesn't work as expected, or you have any feedback, please let me know in the <a href="https://discord.gg/8PZq9x2fvB">PBR Painter Discord server</a> or at support@pbrpainter.com. It helps a lot if you include your Blender version, the experimental build you're using (e.g. alpha 9), what you did and what happened. If you can share a file that shows the problem, even better.
 
+## A Quick Look at the New Features
+
+### Anchors
+
+![The Masks panel with an anchor mask](img/anchor_masks.png)
+
+1. An anchor mask in the Masks panel, here on the Paint layer.
+2. Its Anchor Settings: the layer it reads (Rust), and what it reads from it: the layer's whole mask stack, one of its masks, or one of its channels.
+
+![The layer stack and the Anchors panel](img/anchors_panel.png)
+
+1. A layer that anchors read shows the anchor icon. Click it to see which anchors read it.
+2. The Anchors panel lists every anchor in the material. Click one to select its layer and the anchor.
+
+### Bevel
+
+![A Normal channel set to Bevel](img/bevel.png)
+
+1. Enable the Normal channel and select it.
+2. Set its Type to Bevel.
+3. Set the Bevel Radius and Samples. Bevel only shows in Cycles: click Bake Bevel to see it in Eevee too.
+
 ## What's New
 
 Everything new in v3.5.0 alpha 9, compared to the current release (v3.4.11):
