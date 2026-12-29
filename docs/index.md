@@ -15,7 +15,7 @@ PBR Painter is currently available at these locations:
 
 ## Experimental Build
 
-An experimental build of the next update, v3.5.0, is currently available alongside the current release. It's an early, unfinished version for trying out the new features and reporting bugs before they're released, and it is **not** for production use. See [Experimental Build](./testing.md) for what's in it, how to get it and how to report problems.
+An experimental build of the next PBR Painter update (v3.5.0) is currently available, alongside the current release. This is an early, unfinished version that lets you try out the new features and report any bugs before they're released, so please note that it is **not** intended for production use. Check out the [Experimental Build](./testing.md) page for everything you need to know, including how to get it, how to use the new features and how to report any problems.
 
 ## Documentation Layout
 

@@ -18,7 +18,7 @@ For earlier versions of Blender (2.93 to 4.1), you will need to use **__legacy__
 
 *************
 
-If you also see two .zip files starting with **EXPERIMENTAL_**, those are the experimental build of the next update, which is not for production use. See [Experimental Build](./testing.md) before installing them.
+If you also see two .zip files starting with **EXPERIMENTAL_**, these are the experimental build of the next update, which is not intended for production use. Please check out the [Experimental Build](./testing.md) page before installing them.
 
 Once downloaded, open Blender, then go to Edit -> Preferences -> Add-ons.
 
