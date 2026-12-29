@@ -13,6 +13,10 @@ PBR Painter is currently available at these locations:
 <a href="https://superhivemarket.com/products/pbr-painter">Superhive (formerly Blender Market)</a>
 <br/><a href="https://gumroad.com/l/pbrpainter">Gumroad</a>
 
+## Experimental Build
+
+An experimental build of the next update, v3.5.0, is currently available alongside the current release. It's an early, unfinished version for trying out the new features and reporting bugs before they're released, and it is **not** for production use. See [Experimental Build](./testing.md) for what's in it, how to get it and how to report problems.
+
 ## Documentation Layout
 
 The panel on the left-hand side of the screen contains everything you'll need to get started with PBR Painter and to use as a reference while you work. 

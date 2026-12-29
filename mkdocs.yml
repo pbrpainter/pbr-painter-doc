@@ -19,6 +19,7 @@ nav:
    - advanced_baking.md
    - hands_on_tutorials.md
    - change_log.md
+   - testing.md
    - final_note.md
    - old_tutorials.md
 theme: readthedocs

@@ -18,6 +18,8 @@ For earlier versions of Blender (2.93 to 4.1), you will need to use **__legacy__
 
 *************
 
+If you also see two .zip files starting with **EXPERIMENTAL_**, those are the experimental build of the next update, which is not for production use. See [Experimental Build](./testing.md) before installing them.
+
 Once downloaded, open Blender, then go to Edit -> Preferences -> Add-ons.
 
 For Blender 4.2+, click the dropdown arrow in the top-right corner, then select *Install from Disk*. You can also simply drag the .zip file into Blender. Note that Blender will show that PBR Painter asks for network access. This is only used by the *Check for updates* button in the addon preferences.
