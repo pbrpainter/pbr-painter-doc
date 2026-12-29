@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>Experimental Build - PBR Painter</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Experimental Build";
+        var mkdocs_page_input_path = "testing.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="index.html" class="icon icon-home"> PBR Painter
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="index.html">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="preferences.html">Addon Preferences</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="addon_UI.html">Overview of the Main UI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layering_intro.html">Introduction to Layered Texturing</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layer_types.html">Layer Types</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="folders.html">Folders</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="channel_types.html">Introduction to Channels</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="layer_masks.html">Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="texture_painting.html">Texture Painting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="multipainting.html">Multipainting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="id_maps.html">ID Maps</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="udims.html">UDIMs</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="importing.html">Importing Materials, Layers and Masks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="asset_browser.html">Using the Asset Browser</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="baking.html">Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="advanced_baking.html">Advanced Baking</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="hands_on_tutorials.html">Hands-On Tutorials</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="change_log.html">Changelog</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Experimental Build</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#what-is-the-experimental-build">What Is the Experimental Build?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#where-to-get-it">Where to Get It</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#reporting-problems">Reporting Problems</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-new-features">The New Features</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#anchors">Anchors</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#adding-an-anchor-mask">Adding an Anchor Mask</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#anchor-channels">Anchor Channels</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#seeing-which-anchors-read-a-layer">Seeing Which Anchors Read a Layer</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#when-an-anchor-stops-working">When an Anchor Stops Working</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#bevel">Bevel</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#other-changes-to-try">Other Changes to Try</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#whats-new">What's New</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="final_note.html">A Final Note</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="old_tutorials.html">Old PBR Painter Tutorials</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">PBR Painter</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="index.html" class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Experimental Build</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="experimental-build">Experimental Build</h1>
+<hr />
+<p><strong>EXPERIMENTAL:</strong> The experimental build is an unfinished version of PBR Painter and is <strong>not</strong> intended for production use. It may contain bugs that could break your materials or cause you to lose work, so please only use it on <strong>copies</strong> of your files, and keep using the current release (v3.4.11) for your real projects.</p>
+<p>Note that materials made or changed with the experimental build may not work in v3.4. If you open one in v3.4.11 (or later), PBR Painter will warn you.</p>
+<hr />
+<h2 id="what-is-the-experimental-build">What Is the Experimental Build?</h2>
+<p>The experimental build is an early version of the next PBR Painter update, v3.5.0, and the current experimental build is <strong>v3.5.0 alpha 9</strong>.</p>
+<p>I'm making it available so that you can try out the new features before they're released, and let me know about any bugs you find or any feedback you have along the way. This really helps to make sure that v3.5.0 is as solid as possible when it comes out. It isn't intended for your actual work though, so for that please keep using the current release.</p>
+<p>Experimental builds are released in stages: first alphas, then betas and finally release candidates. Each new build replaces the previous one, and the release of v3.5.0 will replace them all.</p>
+<h2 id="where-to-get-it">Where to Get It</h2>
+<p>If you own PBR Painter, the experimental build is available alongside the current release, wherever you purchased the addon:</p>
+<p><a href="https://superhivemarket.com/products/pbr-painter">Superhive (formerly Blender Market)</a>
+<br/><a href="https://gumroad.com/l/pbrpainter">Gumroad</a></p>
+<p>The experimental build's .zip files start with <strong>EXPERIMENTAL_</strong>, so you can easily tell them apart from the current release. If you are using Blender 4.2+, install <strong>EXPERIMENTAL_pbrpainter-3.5.0-alpha.9.zip</strong>. For earlier versions of Blender (2.93 to 4.1), you will need to use <strong>EXPERIMENTAL___legacy__pbrpainter-3.5.0-alpha.9.zip</strong>. It installs in exactly the same way as the release (see <a href="getting_started.html">Getting Started</a>), replacing the version you have installed. To go back to the current release at any time, simply install v3.4.11 again.</p>
+<p>Note that <em>Check for updates</em> only looks for releases, so it won't tell you when a new experimental build is available. Instead, check back on this page.</p>
+<p>The rest of this documentation describes the current release (v3.4.11). The new features will be fully documented with the release of v3.5.0, but in the meantime, the <a href="#the-new-features">section below</a> explains how to use them.</p>
+<h2 id="reporting-problems">Reporting Problems</h2>
+<p>If something doesn't work as expected, or you have any feedback at all, please let me know in the <a href="https://discord.gg/8PZq9x2fvB">PBR Painter Discord server</a> or at support@pbrpainter.com. It helps a lot if you include your Blender version, the experimental build you're using (e.g. alpha 9), what you did and what happened. If you can share a file that shows the problem, even better!</p>
+<h2 id="the-new-features">The New Features</h2>
+<p>This section explains the main new features in v3.5.0 step by step, so that you can try them out for yourself. Everything that's new is listed at the <a href="#whats-new">bottom of this page</a>.</p>
+<h3 id="anchors">Anchors</h3>
+<p>Anchors are the biggest new feature in v3.5.0. Essentially, an anchor lets a layer use a mask, the whole mask stack or a channel of another layer below it, so you only need to set something up once. Every layer that anchors to it then follows it automatically, and if you change the original (e.g. tweak one of its masks or paint on it), every anchor updates along with it.</p>
+<p>For example, you might have a rust layer with a carefully tuned mask stack, and want a layer of dirt to sit in exactly the same places. Rather than rebuilding the same masks on the dirt layer (and keeping the two in step every time you change one of them), you can simply add an anchor mask to the dirt layer that reads the rust layer's mask stack.</p>
+<p>There are two kinds of anchors:</p>
+<ul>
+<li><strong>Anchor masks:</strong> Masks that read from another layer, which are added in the <em>Masks</em> panel like any other mask.</li>
+<li><strong>Anchor channels:</strong> Channels that read from another layer, using the new <em>Anchor</em> channel type.</li>
+</ul>
+<p>Note that an anchor can only read a layer that is <strong>below</strong> it in the layer stack (or below its folder). This is because PBR Painter builds your material from the bottom of the layer stack up, so a layer can only use what has already been built underneath it.</p>
+<h4 id="adding-an-anchor-mask">Adding an Anchor Mask</h4>
+<p>To add an anchor mask, follow these steps:</p>
+<ol>
+<li><strong>Select the Layer</strong>:<br />
+   Select the layer you want to mask. In the screenshots below, this is the <em>Paint</em> layer, which reads the <em>Rust</em> layer underneath it.</li>
+<li><strong>Add the Mask</strong>:<br />
+   In the <em>Masks</em> panel, click <em>Add a new mask</em>, then set the <em>Mask type</em> to <strong>Anchor</strong> (1).</li>
+<li><strong>Choose What It Reads</strong>:<br />
+   Choose the <em>Layer</em> to read, and what to read from it (2), then click <em>OK</em>.</li>
+</ol>
+<p><img alt="The Add Mask window, with the Anchor mask type selected" src="img/anchor_add_mask.png" /></p>
+<p>There are three things an anchor mask can read from a layer:</p>
+<ul>
+<li><strong>Mask Stack:</strong> The layer's whole mask stack, exactly as it masks that layer (after its <em>Mask Stack Color Ramp</em>). This is the most common choice, and keeps the two layers perfectly lined up.</li>
+<li><strong>Mask:</strong> Just one of the layer's masks (after that mask's own color ramp), which you choose from the <em>Mask</em> dropdown.</li>
+<li><strong>Channel:</strong> One of the layer's channels, as a greyscale value. For example, reading a layer's roughness lets you mask another layer wherever that layer is rough. The options for this are the same as for anchor channels (see <a href="#anchor-channels">below</a>).</li>
+</ul>
+<p>The new anchor mask is then added to the mask list with the anchor icon (1), and is named after what it reads (here, <em>Rust Mask Stack</em>). You can change what it reads at any time in its <em>Anchor Settings</em> (2).</p>
+<p><img alt="The Masks panel with an anchor mask selected" src="img/anchor_masks.png" /></p>
+<p>An anchor mask works just like any other mask in the mask stack, so you can blend it with the masks below it (using <em>Blend</em> and <em>Blend Fac</em>), hide it, preview it with <em>Preview Mask</em> or bake it to an image texture. The only difference is that it reads the other mask exactly as it is, ignoring its own color ramp. To use its color ramp, open <em>Color Ramps</em> and tick <em>Use</em> next to <em>Selected Mask Color Ramp</em>. This is really useful for inverting the mask: tick <em>Use</em>, then click <em>Invert</em>, and the layer will appear everywhere the other layer <em>doesn't</em>. For example, you could add a layer of paint that covers everything except where the rust is.</p>
+<p>Anchor masks also replace the <em>Layer</em> mask type, which is now deprecated, as anchor masks do the same thing and much more. Materials that already use a Layer mask will continue to work as before.</p>
+<h4 id="anchor-channels">Anchor Channels</h4>
+<p>Anchor channels work in the same way, but for a channel rather than a mask. This lets a channel take its value from another layer, so you could, for example, give a layer exactly the same roughness as the layer below it, or use another layer's mask stack to drive a channel (e.g. making a layer rougher wherever the rust is). To set up an anchor channel:</p>
+<ol>
+<li><strong>Enable the Channel</strong>:<br />
+   Select the layer, then enable the channel and select it (1). In this example, it's the <em>Roughness</em> channel of the <em>Paint</em> layer.</li>
+<li><strong>Set the Channel Type</strong>:<br />
+   Set the channel's <em>Type</em> to <strong>Anchor</strong> (2).</li>
+<li><strong>Choose What It Reads</strong>:<br />
+   In the <em>Anchor Settings</em>, choose the <em>Layer</em> to read and what to read from it (3), in exactly the same way as for anchor masks.</li>
+</ol>
+<p><img alt="An anchor channel reading the roughness of another layer" src="img/anchor_channel.png" /></p>
+<p>When an anchor reads a channel, there are two extra options, which control which value of the channel it reads:</p>
+<ul>
+<li><strong>This Layer Only:</strong> Only that layer's own value for the channel, before its masks and opacity are applied, and without any of the layers below it.</li>
+<li><strong>Stack Up to Here:</strong> The channel as that layer outputs it, meaning that layer on top of every layer below it, with all of their masks and opacity applied.</li>
+</ul>
+<p>Tick <em>Use Color Ramp</em> to put whatever the channel reads through a color ramp, so you can remap it however you like. For example, a Base Color anchor channel reading a mask can turn it into a gradient of colors.</p>
+<p>Note that normals are treated a little differently, as a normal is a direction rather than a color or a value. A normal can only be read by a Normal channel, and it goes straight in, without a color ramp (the same goes for the Height (Displacement) and Tangent channels).</p>
+<h4 id="seeing-which-anchors-read-a-layer">Seeing Which Anchors Read a Layer</h4>
+<p>When anchors read a layer, it's important to know about them, so that you don't accidentally change or remove something that another layer depends on. Any layer that anchors read shows the anchor icon next to its opacity in the layer list (1). In the screenshot below, the <em>Rust</em> layer shows the icon because the <em>Paint</em> layer's anchor mask reads it.</p>
+<p>Below the layer list, the new <em>Anchors</em> panel (2) lists every anchor in the material, which is great for getting an overview of how your layers depend on each other. Each anchor has two lines: the first shows the layer and the anchor (here, the <em>Paint</em> layer's mask <em>Rust Mask Stack</em>), and the second shows what it reads (the <em>Rust</em> layer's mask stack). Click the arrow at the end of the first line to select the layer and the anchor, or the arrow at the end of the second line to select the layer it reads. If an anchor doesn't work, the panel tells you why in red underneath it, e.g. <em>The layer it reads is above this layer: move it below</em>.</p>
+<p><img alt="The layer list and the Anchors panel" src="img/anchors_panel.png" /></p>
+<p>For a quicker view, click a layer's anchor icon. This lists every layer with anchors that read it (1), with its anchor masks and channels underneath (2). Clicking an anchor selects its layer and the anchor, and previews it, so you can quickly see exactly what it's doing. If an anchor doesn't work, it has a warning icon after its name.</p>
+<p><img alt="The list that opens when you click the anchor icon" src="img/anchor_popover.png" /></p>
+<h4 id="when-an-anchor-stops-working">When an Anchor Stops Working</h4>
+<p>Because an anchor depends on another layer, some changes can stop it from working, such as moving the layer it reads above it, removing the layer it reads, or switching off the channel it reads. When this happens, PBR Painter shows an <em>Anchors stopped working</em> message, telling you which anchors have stopped and why. These anchors are then left out (an anchor mask is left out of the mask stack, and an anchor channel acts as if it's switched off), so nothing else in your material breaks. As soon as the problem is fixed, e.g. by moving the layer back below, restoring it from <em>Deleted Layers</em> or switching the channel back on, they will start working again automatically. Until then, the <em>Anchors</em> panel shows why each one doesn't work.</p>
+<p>On the other hand, renaming layers and moving them around doesn't affect anchors at all, as long as each anchor stays above the layer it reads. Anchors also work with <a href="folders.html">folders</a>: an anchor can read a whole folder (its mask stack or its channels), and layers inside a folder can read layers below them, either in the same folder or below the folder. If you duplicate a folder, any anchors inside the copy read the copies of the layers in it, rather than the originals.</p>
+<h3 id="bevel">Bevel</h3>
+<p>Bevel is a new <em>Type</em> for the Normal channel, which rounds off the hard edges of your mesh in the normals, without changing the geometry. In real life, very few objects have perfectly sharp edges, and even a small rounded edge catching the light can make a big difference to how realistic your model looks. This is particularly useful for hard-surface models, such as crates, machinery or furniture. Essentially, it gives you the look of a bevel modifier, but only in the shading, so your mesh stays exactly as it is.</p>
+<p>To add a bevel, follow these steps:</p>
+<ol>
+<li><strong>Enable the Normal Channel</strong>:<br />
+   Select the layer, then enable its <em>Normal</em> channel and select it (1).</li>
+<li><strong>Set the Channel Type</strong>:<br />
+   Set the channel's <em>Type</em> to <strong>Bevel</strong> (2).</li>
+<li><strong>Adjust the Bevel</strong>:<br />
+   Set the <em>Bevel Radius</em> (3), which controls how far the rounding reaches in from each edge, and the number of <em>Samples</em>. More samples give a smoother result, but take longer to render.</li>
+</ol>
+<p><img alt="A Normal channel set to Bevel" src="img/bevel.png" /></p>
+<p>The bevel works like any other Normal channel, so where the layer appears, it replaces the normals of the layers below it, unless you tick <em>Combine Normals</em> to combine them.</p>
+<p>Blender's bevel only works in Cycles, so in Eevee you'll see a note saying <em>Bevel only shows in Cycles, until you bake it</em>. To see it in Eevee too, click <strong>Bake Bevel</strong>, which bakes the bevel to an image texture, using the image size and UV map set in the <em>Baking</em> tab. If the baked bevel looks noisy, increase the <em>Bake Samples</em> next to the button (this is the same setting as in the <em>Baking</em> tab). Once it's baked, PBR Painter uses the baked image instead, and a <em>Use Baked Bevel</em> option appears, so you can switch back to the live bevel at any time. If you change the bevel's settings after baking, click <em>Bake Bevel Again</em> to update the image. Note that Bake Bevel doesn't work with UDIM tiles yet.</p>
+<h3 id="other-changes-to-try">Other Changes to Try</h3>
+<p>There are also a few smaller changes that are worth trying out:</p>
+<ul>
+<li><strong>Normal preview:</strong> When you preview a Normal channel, you can now choose how it's shown. <em>Normal Map</em> (the default) shows the normal map that baking would give you, using the bake's UV map and normal format (OpenGL or DirectX), while <em>World Space</em> shows the old view, which is the direction each normal points in the scene.</li>
+<li><strong>Alpha for baked masks:</strong> When baking a mask, merging masks or baking an ID map, there's a new <em>Alpha</em> option, which gives the baked image an alpha channel, so that anything that isn't baked stays transparent.</li>
+<li><strong>Faster editing:</strong> Editing should be much faster, especially with large layer stacks and folders. If anything feels slower than before, please let me know!</li>
+</ul>
+<h2 id="whats-new">What's New</h2>
+<p>Everything new in v3.5.0 alpha 9, compared to the current release (v3.4.11):</p>
+<ul>
+<li>Added anchors: anchor masks and anchor channels use a mask or channel of another layer below (or of a whole folder), so one mask or texture can drive several layers. The new Anchors panel lists every anchor in the material</li>
+<li>Added Bevel to the Normal channel, which rounds off hard edges without changing the geometry (Cycles), and Bake Bevel to use it in Eevee too</li>
+<li>Normal channels now preview as the baked normal map would look (OpenGL or DirectX); the old view is the World Space option</li>
+<li>Added an Alpha option to mask, merged mask and ID map baking, so what isn't baked stays transparent</li>
+<li>Much faster editing, especially on large layer stacks and with folders: each change now updates the layer stack once, and only the node links that need to change</li>
+<li>Faster Refresh Material, and faster editing while the material isn't auto-refreshing</li>
+<li>The Layer mask type is now deprecated: anchor masks do the same and more (materials using it still work)</li>
+<li>Restored layers now go back where they were in the layer stack, inside their folder</li>
+<li>Long messages in panels and windows now wrap to fit, instead of being cut off</li>
+<li>New layers, masks and channels use Blender's current nodes (Mix, and Separate and Combine Color) in place of the legacy ones, which Blender is phasing out. They look the same, and existing materials keep their nodes</li>
+<li>Fixed mesh maps baked to a UV map other than the object's render UV map coming out wrong (bake mesh maps from before 3.5 again to fix them)</li>
+<li>Fixed undo taking several steps to undo a single change, and sometimes stopping at a half-made layer</li>
+<li>Several minor bug fixes</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="change_log.html" class="btn btn-neutral float-left" title="Changelog"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="final_note.html" class="btn btn-neutral float-right" title="A Final Note">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="change_log.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="final_note.html" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

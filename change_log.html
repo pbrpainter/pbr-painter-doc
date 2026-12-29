@@ -118,6 +118,10 @@
                 </li>
               </ul>
               <ul>
+                <li class="toctree-l1"><a class="reference internal" href="testing.html">Experimental Build</a>
+                </li>
+              </ul>
+              <ul>
                 <li class="toctree-l1"><a class="reference internal" href="final_note.html">A Final Note</a>
                 </li>
               </ul>
@@ -152,6 +156,33 @@
 <p><em>Please note that by purchasing PBR Painter you will have access to every update that is released, for no extra cost.</em></p>
 <p>The below shows the <em>major</em> changes made to the addon over previous versions. Note that not all <em>minor</em> changes are mentioned.</p>
 <ul>
+<li>
+<p><strong>v3.4.11:</strong></p>
+<ul>
+<li>Added a warning when a material was saved with a newer version of PBR Painter (parts of it may not work), with links to update</li>
+<li>Fixed several masking bugs (a mask no longer applying after hiding another mask, other layers' masks getting mixed up after baking a mesh map, Position Threshold masks with a Position mesh map, and an error importing an opacity mask from Multi Import into a layer with no image texture)</li>
+<li>Fixed normal maps baked to a UV map other than the object's render UV map coming out wrong, and the bake leaving that UV map active</li>
+<li>Fixed several bugs restoring folders from Deleted Layers (their layers coming back in reverse order, and folders with the same name as another folder), and a restored GizMap Decal layer losing its decal's placement</li>
+<li>Fixed the Rust, Chipped Paint, Puddles and Condensation smart masks not working in Blender 2.93 to 3.3</li>
+<li>Fixed a layer's masks no longer working in a material made in Blender 2.93 to 3.3, after opening it in Blender 3.4 or later and refreshing it or changing a mask</li>
+<li>Fixed the ID Map panel in Blender 5.3 missing its paint color, Fill Selected Faces and ID colors for vertex color ID maps, until Vertex Paint had been used in the file</li>
+</ul>
+</li>
+<li>
+<p><strong>v3.4.10:</strong></p>
+<ul>
+<li>Fixed normal maps shading wrongly on layers that use a UV map other than the object's render UV map (in existing files, choose the layer's UV map again)</li>
+<li>Fixed the exportable material showing its textures wrongly when they were baked to a UV map other than the object's render UV map</li>
+<li>Fixed a crash when duplicating layers or folders</li>
+<li>Fixed auto-refresh and painting with Eevee in Blender 4.2 to 4.5</li>
+<li>Fixed layers, masks or normal maps disappearing until Refresh Material after some changes, while the material isn't auto-refreshing</li>
+<li>Fixed Refresh Material switching painting from a channel to the layer's mask</li>
+<li>Fixed the material no longer updating when a layer's node group has been deleted from the file (the layer list now says to remove that layer)</li>
+<li>Fixed the backup material made by Merge Visible or Update Material changing along with the original material</li>
+<li>Fixed PBR Painter still saying an update is available after updating it</li>
+<li>Several minor bug fixes</li>
+</ul>
+</li>
 <li>
 <p><strong>v3.4.9:</strong></p>
 <ul>
@@ -577,7 +608,7 @@
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
         <a href="hands_on_tutorials.html" class="btn btn-neutral float-left" title="Hands-On Tutorials"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="final_note.html" class="btn btn-neutral float-right" title="A Final Note">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="testing.html" class="btn btn-neutral float-right" title="Experimental Build">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -603,7 +634,7 @@
       <span><a href="hands_on_tutorials.html" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="final_note.html" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="testing.html" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>
