@@ -136,13 +136,25 @@ The bevel works like any other Normal channel, so where the layer appears, it re
 
 Blender's bevel only works in Cycles, so in Eevee you'll see a note saying *Bevel only shows in Cycles, until you bake it*. To see it in Eevee too, click **Bake Bevel**, which bakes the bevel to an image texture, using the image size and UV map set in the *Baking* tab. If the baked bevel looks noisy, increase the *Bake Samples* next to the button (this is the same setting as in the *Baking* tab). Once it's baked, PBR Painter uses the baked image instead, and a *Use Baked Bevel* option appears, so you can switch back to the live bevel at any time. If you change the bevel's settings after baking, click *Bake Bevel Again* to update the image. Note that Bake Bevel doesn't work with UDIM tiles yet.
 
+### Faster Editing
+
+Editing and updating materials is now much, much faster, **up to 90x faster** in my tests. Previously, almost every change (enabling a channel, hiding or moving a layer, changing the mapping etc.) rebuilt large parts of the material's node setup, sometimes many times over for a single change. Now each change updates the layer stack just once, and only changes the node links that actually need to change. There's nothing you need to do to use it, it just works.
+
+For example, comparing v3.4.11 with the experimental build on a material with 40 layers:
+
+- **Refresh Material:** With auto-refresh off (the default in Eevee), the first Refresh Material after building the layer stack went from 19 seconds to 0.2 seconds (90x faster), and refreshing it again after that went from 1.4 seconds to 0.03 seconds (over 40x faster).
+- **Enabling a channel:** Went from 0.65 seconds to 0.03 seconds (24x faster).
+- **Changing the mapping type:** 16x faster.
+- **Hiding, moving or removing a layer:** Around 8x faster.
+
+The bigger the material, the bigger the difference, and layers inside [folders](./folders.md) benefit even more (e.g. changing the mapping type of a layer inside a folder is 26x faster). Note that these timings are for PBR Painter's own updates. Eevee may still pause briefly to compile shaders after some changes, but that's Blender itself rather than PBR Painter. If anything feels slower than before, please let me know!
+
 ### Other Changes to Try
 
-There are also a few smaller changes that are worth trying out:
+There are also a couple of smaller changes that are worth trying out:
 
 - **Normal preview:** When you preview a Normal channel, you can now choose how it's shown. *Normal Map* (the default) shows the normal map that baking would give you, using the bake's UV map and normal format (OpenGL or DirectX), while *World Space* shows the old view, which is the direction each normal points in the scene.
 - **Alpha for baked masks:** When baking a mask, merging masks or baking an ID map, there's a new *Alpha* option, which gives the baked image an alpha channel, so that anything that isn't baked stays transparent.
-- **Faster editing:** Editing should be much faster, especially with large layer stacks and folders. If anything feels slower than before, please let me know!
 
 ## What's New
 
