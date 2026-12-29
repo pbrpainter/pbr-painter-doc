@@ -31,7 +31,7 @@ The rest of this documentation describes the current release (v3.4.11). The new 
 
 ## Reporting Problems
 
-If something doesn't work as expected, or you have any feedback at all, please let me know in the <a href="https://discord.gg/8PZq9x2fvB">PBR Painter Discord server</a> or at support@pbrpainter.com. It helps a lot if you include your Blender version, the experimental build you're using (e.g. alpha 9), what you did and what happened. If you can share a file that shows the problem, even better!
+If something doesn't work as expected, or you have any feedback at all, please let me know in the <a href="https://discord.gg/8PZq9x2fvB">PBR Painter Discord server</a>, which has two channels just for the experimental build: **#experimental-discussion** for any discussion or feedback about the new features, and **#experimental-bug-reports** for any bugs you find. You can also email me at support@pbrpainter.com. When reporting a bug, it helps a lot if you include your Blender version, the experimental build you're using (e.g. alpha 9), what you did and what happened. If you can share a file that shows the problem, even better!
 
 ## The New Features
 
